@@ -181,6 +181,7 @@ nav{top:56px;height:calc(100vh - 56px);background:rgba(0,63,42,.85);-webkit-back
 <label>Atendente<input name="atendente" list="dlAtendentes" required placeholder="Digite o nome ou a matrícula"></label><datalist id="dlAtendentes"></datalist>
 <p id="loja"></p>
 <label>Tipo<select name="tipo"><option>Dúvidas</option><option>Refaturamento</option><option>Reclamação</option></select></label>
+<label>Canal<select name="canal" required><option value="">Não informado (registro antigo)</option><option>WhatsApp</option><option>Telefone</option></select></label>
 <fieldset id="ref" hidden disabled><label>Conta Contrato (CC)<input name="cc" required></label><label><input type="checkbox" name="dcc"> Fatura DCC</label><br><label><input type="checkbox" name="paga"> Fatura paga</label><br><label><input type="checkbox" name="media"> Leitura pela média</label><br><label><input type="checkbox" name="mmgd"> MMGD</label><br><label><input type="checkbox" name="ajuste"> Tem ajuste</label><br><label><input type="checkbox" name="troca"> Troca de medidor</label><br><label><input type="checkbox" name="rota"> Rota de faturamento</label><br><label>Fatura reclamada (vencimento e valor)<input name="fatura" required></label><label>Data da foto e leitura apresentada<input name="foto"></label><label>Análise feita<textarea name="analise" required></textarea></label><strong>Atenção! Enviar foto do medidor.</strong><br><button value="Refaturar" class="p">Enviar para Refaturamento</button></fieldset>
 <label>Motivo<input name="motivo" list="dlMotivos" required></label><datalist id="dlMotivos"></datalist>
 <p id="fluxo"></p>
@@ -205,7 +206,7 @@ const PADRAO = {suporte:['Em atendimento','Pendente','Concluído'], tarefas:['Cr
 const $ = s => document.querySelector(s);
 let sessao, dados, atual;
 const f = $('#fSuporte');
-const TEXTOS = ['tipo','motivo','obs','setor','responsavel','solicitacao','prazo','antecedencia','telefone','nota','cc','fatura','foto','analise'];
+const TEXTOS = ['tipo','canal','motivo','obs','setor','responsavel','solicitacao','prazo','antecedencia','telefone','nota','cc','fatura','foto','analise'];
 
 function avisar(texto){ const a=$('#aviso'); ($('dialog[open]')||document.body).append(a); a.textContent=texto; a.hidden=false; clearTimeout(a.t); a.t=setTimeout(()=>a.hidden=true,4000); }
 
@@ -281,7 +282,15 @@ let recRasc=[], recMudou=false;
 
 function linhasRecl(){
   const admin=sessao?.perfil==='admin';
-  $('#recEdita').hidden=!admin;
+  // A tela da base é só do admin. As tipologias/orientações continuam em
+  // dados.reclamacoes para uso no formulário de suporte da equipe.
+  if(!admin){
+    $('#brecl').hidden=true;
+    recRasc=[]; recMudou=false;
+    $('#recTab').replaceChildren();
+    return;
+  }
+  $('#recEdita').hidden=false;
   tabela('#recTab',[...CAMPOS_REC.map(c=>c[1]),''],recRasc,x=>{
     const acoes=el('div'); acoes.className='barra';
     const botao=(nome,acao)=>{ const b=el('button',nome); b.type='button'; b.onclick=acao; acoes.append(b); };
@@ -295,8 +304,9 @@ function linhasRecl(){
     }),acoes];
   });
 }
-$('#recNova').onclick=()=>{ recRasc.push({}); recMudou=true; linhasRecl(); };
+$('#recNova').onclick=()=>{ if(sessao?.perfil!=='admin') return; recRasc.push({}); recMudou=true; linhasRecl(); };
 $('#recSalvar').onclick=async()=>{
+  if(sessao?.perfil!=='admin') return;
   const reg=recRasc.map(x=>Object.fromEntries(CAMPOS_REC.map(([k])=>[k,(x[k]||'').trim()]))).filter(x=>Object.values(x).some(Boolean));
   if(reg.some(x=>!x.tipologia)){ avisar('Toda linha precisa de tipologia.'); return; }
   if(new Set(reg.map(x=>semAcento(x.tipologia))).size<reg.length){ avisar('Há tipologia repetida.'); return; }
@@ -304,13 +314,14 @@ $('#recSalvar').onclick=async()=>{
 };
 
 function desenhar(){
-  if(!recMudou){ recRasc=reclamacoes().map(x=>({...x})); linhasRecl(); }
+  if(sessao?.perfil!=='admin') linhasRecl();
+  else if(!recMudou){ recRasc=reclamacoes().map(x=>({...x})); linhasRecl(); }
   cadastrados();
   const todos=dados.suportes;
   quadro('#kanban',colunasDe('suporte'),todos,'status',comStatus,'concluido');
-  tabela('#lista',['Protocolo','Data','Atendente','Loja','Motivo','Status'],todos,(s,l)=>{
+  tabela('#lista',['Protocolo','Data','Canal','Atendente','Loja','Motivo','Status'],todos,(s,l)=>{
     l.onclick=()=>abrir(s);
-    return [s.protocolo,dataBR(s.data),s.atendente,s.loja,s.motivo,s.status];
+    return [s.protocolo,dataBR(s.data),s.canal||'Não informado',s.atendente,s.loja,s.motivo,s.status];
   });
 
   const refat=todos.filter(s=>s.refStatus);
@@ -427,6 +438,7 @@ function abrir(s){
     if(c.id===(atual.status||'Em atendimento')) etapa.setAttribute('aria-current','step');
     return etapa;
   }));
+  f.canal.required=!s;
   atualizarTela(); $('#tela').showModal();
 }
 
@@ -636,13 +648,27 @@ function contar(itens,chave){
   return [...m].sort((a,b)=>b[1]-a[1]);
 }
 
+function formatarDuracao(ms){
+  const minutos=Math.round(ms/60000);
+  if(minutos<60) return minutos+' min';
+  const horas=Math.floor(minutos/60), resto=minutos%60;
+  if(horas<24) return horas+'h'+(resto?' '+resto+'min':'');
+  const dias=Math.floor(horas/24), restoHoras=horas%24;
+  return dias+(dias===1?' dia':' dias')+(restoHoras?' '+restoHoras+'h':'');
+}
+
 function painel(){
   const de=$('#de').value, ate=$('#ate').value;
   const itens=dados.suportes.filter(s=>(!de||dia(s.data)>=de) && (!ate||dia(s.data)<=ate));
-  const recl=itens.filter(s=>s.tipo==='Reclamação'), abertos=itens.filter(s=>s.setor||s.etapaPend||s.status==='Pendente'), refat=itens.filter(s=>s.refStatus);
-  const totais=[['Suportes prestados',itens.length],['Não resolvidos no atendimento',abertos.length],['Refaturamentos solicitados',refat.length],['Total de reclamações',recl.length]];
+  const recl=itens.filter(s=>s.tipo==='Reclamação'), abertos=itens.filter(s=>s.status!=='Concluído' && (s.setor||s.etapaPend||s.status==='Pendente')), refat=itens.filter(s=>s.refStatus);
+  const duracoes=itens.filter(s=>s.status==='Concluído' && s.concluido).map(s=>Date.parse(s.concluido)-Date.parse(s.criadoEm||s.data)).filter(v=>Number.isFinite(v)&&v>=0);
+  const tempoMedio=duracoes.length?formatarDuracao(duracoes.reduce((a,b)=>a+b,0)/duracoes.length):'Sem dados';
+  const totais=[['Suportes prestados',itens.length],['Não resolvidos no atendimento',abertos.length],['Refaturamentos solicitados',refat.length],['Total de reclamações',recl.length],['Tempo médio de resolução',tempoMedio]];
   const vencidos=dados.suportes.filter(s=>situacao(s)==='vencido');
   blocos=[
+    ['Acionamentos por canal',contar(itens,s=>s.canal||'Não informado')],
+    ['Por agente da Qualidade',contar(itens,s=>s.agente||'Não informado')],
+    ['Serviço/tipo mais acionado',contar(itens,s=>s.tipo||'Não informado')],
     ['Por atendente',contar(itens,s=>s.atendente)],
     ['Por loja',contar(itens,s=>s.loja)],
     ['Maiores dúvidas',contar(itens.filter(s=>!['Refaturamento','Reclamação'].includes(s.tipo)),s=>s.motivo)],
@@ -759,6 +785,7 @@ async function lerPlanilha(arquivo,n){
   }catch{ avisar('Não foi possível ler o arquivo.'); return null; }
 }
 $('#arqRec').onchange=async e=>{
+  if(sessao?.perfil!=='admin'){ e.target.value=''; return; }
   const arquivo=e.target.files[0]; e.target.value='';
   const linhas=arquivo && await lerPlanilha(arquivo,5); if(!linhas) return;
   const titulos=(linhas.shift()||[]).map(semAcento);
@@ -834,13 +861,13 @@ function resposta(){
     const x=acharRecl(f.motivo.value);
     if(!x){ avisar('Escolha uma tipologia da base reclamação.'); return ''; }
     const reg=montar(atual.status||'Em atendimento'); if(!reg) return '';
-    return `*Protocolo:* ${reg.protocolo}\n*Atendente:* ${reg.atendente}\n*Loja:* ${reg.loja}\n\n${textoRecl(x)}`;
+    return `*Protocolo:* ${reg.protocolo}\n*Atendente:* ${reg.atendente}\n*Loja:* ${reg.loja}${reg.canal?'\n*Canal:* '+reg.canal:''}\n\n${textoRecl(x)}`;
   }
   const r=montar(atual.status||'Em atendimento'); if(!r) return '';
   const b=orientacao(r.motivo), querPasso=$('#querPasso').checked;
   if(!b){ avisar('Motivo sem orientação no banco de conhecimento. Escolha um da lista.'); return ''; }
   if(querPasso && !b.passo){ avisar('Este motivo não tem passo a passo cadastrado.'); return ''; }
-  const partes=[`*Protocolo:* ${r.protocolo}\n*Atendente:* ${r.atendente}\n*Loja:* ${r.loja}`,`*Motivo:* ${r.motivo}`,`*Orientação:*\n${b.fluxo}`];
+  const partes=[`*Protocolo:* ${r.protocolo}\n*Atendente:* ${r.atendente}\n*Loja:* ${r.loja}${r.canal?'\n*Canal:* '+r.canal:''}`,`*Motivo:* ${r.motivo}`,`*Orientação:*\n${b.fluxo}`];
   if(querPasso) partes.push(`*Passo a passo:*\n${b.passo}`);
   if(r.obs) partes.push(`*Observação:* ${r.obs}`);
   if(r.tipo==='Refaturamento') partes.push(`*CC:* ${r.cc}\n${SIM.map(([k,n])=>`${n}: ${r[k]||'Não'}`).join('\n')}\nFatura: ${r.fatura}\nData da foto e leitura: ${r.foto}\nAnálise: ${r.analise}`);
@@ -862,7 +889,23 @@ document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{
   sec.querySelectorAll('[data-v]').forEach(o=>o.setAttribute('aria-pressed',o===b));
   sec.querySelectorAll('[data-p]').forEach(p=>p.hidden=p.dataset.p!==b.dataset.v);
 });
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>document.querySelectorAll('nav button').forEach(o=>{ o.setAttribute('aria-pressed',o===b); $('#'+o.dataset.amb).hidden=o!==b; }));
+const AMBIENTES_ADMIN=['base','brecl','config'];
+function aplicarPermissoes(){
+  const admin=sessao?.perfil==='admin';
+  AMBIENTES_ADMIN.forEach(amb=>{
+    $(`[data-amb=${amb}]`).hidden=!admin;
+    if(!admin) $('#'+amb).hidden=true;
+  });
+  if(!admin) linhasRecl();
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+  // Mesmo com estado residual/DOM alterado, não-admin não abre tela administrativa.
+  if(AMBIENTES_ADMIN.includes(b.dataset.amb) && sessao?.perfil!=='admin'){
+    aplicarPermissoes();
+    b=document.querySelector('[data-amb=suporte]');
+  }
+  document.querySelectorAll('nav button').forEach(o=>{ o.setAttribute('aria-pressed',o===b); $('#'+o.dataset.amb).hidden=o!==b; });
+});
 $('#login').onsubmit=async e=>{
   e.preventDefault();
   const s=await api('login',Object.fromEntries(new FormData(e.target)));
@@ -870,11 +913,16 @@ $('#login').onsubmit=async e=>{
   sessao=s; e.target.reset(); e.target.hidden=true; $('#app').hidden=false;
   $('#agente').textContent=s.nome;
   $('#sair').hidden=false;
-  $('[data-amb=config]').hidden=$('[data-amb=base]').hidden=s.perfil!=='admin';
+  aplicarPermissoes();
   await carregar();
 };
 // Recarregar a página descarta a sessão, que fica somente na memória.
-$('#sair').onclick=()=>{ if(confirm('Sair do aplicativo? Dados não salvos serão perdidos.')) location.reload(); };
+$('#sair').onclick=async()=>{
+  if(!confirm('Sair do aplicativo? Dados não salvos serão perdidos.')) return;
+  try{ await api('logout'); }catch(e){ /* Mesmo se a rede falhar, encerra a tela local. */ }
+  sessao=null;
+  location.reload();
+};
 
 function linhasLote(){
   const total=Math.min(30,Math.max(1,parseInt($('#qtd').value,10)||1)), area=$('#linhas');
