@@ -548,7 +548,8 @@ function tarefas(){
   const q=el('div'); q.className='q';
   const topo=bloco('lin topo',COLUNAS.map(c=>c[1]));
   COLUNAS.forEach((c,i)=>topo.children[i].style.background=c[2]);
-  q.append(el('h2',$('#titulo').value),bloco('info',cabecalho()),topo,...doMes().map(t=>{
+  const lista=doMes();
+  q.append(el('h2',$('#titulo').value),bloco('info',cabecalho()),topo,...lista.map(t=>{
     const l=el('div'); l.className='lin';
     l.append(...COLUNAS.map(c=>{
       if(c[0]==='how') return celulaHow(t);
@@ -557,6 +558,10 @@ function tarefas(){
     l.onclick=()=>abrirTarefa(t);
     return l;
   }));
+  if(!lista.length && dados.tarefas.length){
+    const mesTxt=$('#mes').value?new Date($('#mes').value+'-01T00:00').toLocaleDateString('pt-BR',{month:'long',year:'numeric'}):'';
+    q.append(el('p',`Nenhuma tarefa com o When (quando) em ${mesTxt}. Há ${dados.tarefas.length} tarefa(s) em outros meses — troque o Mês de referência acima para vê-las nesta lista.`));
+  }
   $('#tLista').replaceChildren(q);
 }
 
@@ -603,6 +608,9 @@ fT.onsubmit=async e=>{
   const itens=checklistDoEditor();
   if(itens.length>50){ avisar('Checklist pode ter no máximo 50 itens.'); botao.disabled=false; return; }
   const reg={...tarefaAtual,...Object.fromEntries(new FormData(fT)),checklist:itens.length?JSON.stringify(itens):''};
+  // A lista filtra pelo mês do When: aponta o filtro para o mês da tarefa salva,
+  // para ela aparecer na lista logo após criar/editar.
+  if(reg.when) $('#mes').value=reg.when.slice(0,7);
   if(await salvar(reg,'tarefa')) $('#telaT').close();
   botao.disabled=false;
 };
