@@ -89,6 +89,19 @@ dialog::backdrop{background:#002a1dbb}
 @media print{@page{size:A4 landscape;margin:8mm}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}body.imprimir>*{display:none!important}body.imprimir>#folha{display:block!important}}
 @media(max-width:640px){nav span{display:none}nav{width:56px;padding:8px 4px}main{padding:10px}.cal>div{min-height:60px;padding:2px}.cal .ev{font-size:10px;padding:2px}}
 #recTab textarea{min-width:11rem;min-height:5rem}
+/* Checklist do How e progresso da tarefa */
+.checklist{margin:6px 0;font-weight:400}
+.checklist label{display:flex;gap:6px;align-items:flex-start;padding:2px 0;cursor:pointer}
+.checklist input[type=checkbox]{margin:2px 0 0;flex:none;width:16px;height:16px}
+.checklist .feito span{text-decoration:line-through;color:#56685f}
+.progresso{display:flex;align-items:center;gap:8px;margin-top:6px;font-weight:700}
+.progresso .trilhoP{flex:1;height:10px;background:#dde5e1;border-radius:5px;overflow:hidden}
+.progresso .trilhoP i{display:block;height:100%;background:var(--verde)}
+.card .progresso{font-size:12px}
+#checklistEditor .linhaC input[type=text]{flex:1}
+#checklistEditor .linhaC input[type=checkbox]{width:18px;height:18px;flex:none}
+.criarTarefaDash{padding:2px 8px;font-size:12px;margin-top:2px}
+@media print{.criarTarefaDash{display:none!important}}
 /* Menus translúcidos */
 header{position:sticky;top:0;z-index:8;background:rgba(0,63,42,.82);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 nav{top:56px;height:calc(100vh - 56px);background:rgba(0,63,42,.85);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
@@ -195,7 +208,9 @@ nav{top:56px;height:calc(100vh - 56px);background:rgba(0,63,42,.85);-webkit-back
 <div id="historico" style="white-space:pre-line"></div>
 </form></dialog>
 <dialog id="telaT"><form id="fTarefa"><h1>Tarefa 5W2H</h1>
-<label>What (o que será feito?)<textarea name="what" required></textarea></label><label>Why (por que será feito?)<textarea name="why" required></textarea></label><label>Where (onde será feito?)<input name="where" required></label><label>When (quando?)<input name="when" type="date" required></label><label>Who (por quem será feito?)<select name="who" required></select></label><label>How (como será feito?)<textarea name="how" required></textarea></label><label>How much (quanto vai custar?)<input name="howmuch" value="SEM CUSTO" required></label>
+<label>What (o que será feito?)<textarea name="what" required></textarea></label><label>Why (por que será feito?)<textarea name="why" required></textarea></label><label>Where (onde será feito?)<input name="where" required></label><label>When (quando?)<input name="when" type="date" required></label><label>Who (por quem será feito?)<select name="who" required></select></label><label>How (como será feito?)<textarea name="how" required></textarea></label>
+<fieldset><legend>Checklist do How (evolução da tarefa)</legend><div id="checklistEditor"></div><button type="button" id="checklistAdicionar">Adicionar item</button><p>Um item por etapa. Marque o que já foi concluído; a barra de progresso aparece na lista 5W2H e nas exportações.</p></fieldset>
+<label>How much (quanto vai custar?)<input name="howmuch" value="SEM CUSTO" required></label>
 <div class="barra"><button class="p">Finalizar</button><button type="button" id="fecharT">Cancelar</button></div></form></dialog>
 <div id="folha"></div>
 <div id="aviso" role="status" hidden></div>
@@ -366,6 +381,10 @@ function cartao(s,campoStatus,mover){
   const tarefa=s.what!==undefined, ver=tarefa?abrirTarefa:abrir;
   const [titulo,texto,rodape]=tarefa?[s.what,s.who,dataBR(s.when)]:[s.atendente,s.motivo,`${s.loja} | ${s.protocolo}`];
   c.append(el('strong',titulo), el('div',texto), el('small',rodape));
+  if(tarefa){
+    const itens=itensChecklist(s);
+    if(itens.length) c.append(barraProgresso(itens));
+  }
   const alerta=!tarefa && situacao(s);
   if(alerta){ c.classList.add(alerta); c.append(el('div',alerta==='vencido'?'Prazo vencido':'Prazo próximo')); }
   let ativo=false, moveu=false, espera, x, y;
@@ -455,6 +474,65 @@ const fT=$('#fTarefa'), mesAtual=new Date().toLocaleDateString('sv').slice(0,7);
 let tarefaAtual;
 $('#mes').value=$('#mesBlitz').value=mesAtual;
 
+// Checklist do How: [{texto, feito}] em JSON na coluna checklist da tarefa.
+const itensChecklist = t => {
+  try {
+    const v = JSON.parse(t?.checklist || '[]');
+    return Array.isArray(v) ? v.filter(i => i && typeof i.texto === 'string' && i.texto.trim())
+      .map(i => ({texto:i.texto, feito:i.feito === true})) : [];
+  } catch { return []; }
+};
+const progressoChecklist = itens => {
+  const total = itens.length, feitos = itens.filter(i => i.feito).length;
+  return {total, feitos, pct: total ? Math.round(feitos / total * 100) : 0};
+};
+function barraProgresso(itens){
+  const {total, feitos, pct} = progressoChecklist(itens);
+  const caixa = el('div'); caixa.className = 'progresso';
+  const trilho = el('div'); trilho.className = 'trilhoP';
+  trilho.setAttribute('role', 'progressbar');
+  trilho.setAttribute('aria-label', `Progresso do checklist: ${feitos} de ${total} itens concluídos`);
+  trilho.setAttribute('aria-valuemin', '0'); trilho.setAttribute('aria-valuemax', '100');
+  trilho.setAttribute('aria-valuenow', String(pct));
+  const preenchido = el('i'); preenchido.style.width = pct + '%';
+  trilho.append(preenchido);
+  caixa.append(trilho, el('span', `${feitos}/${total} · ${pct}%`));
+  return caixa;
+}
+// Texto do How com checklist e progresso, para Excel/PDF do contratante.
+const textoHow = t => {
+  const itens = itensChecklist(t);
+  if (!itens.length) return t.how;
+  const {total, feitos, pct} = progressoChecklist(itens);
+  return [t.how, ...itens.map(i => `${i.feito ? '[x]' : '[ ]'} ${i.texto}`),
+    `Progresso: ${feitos}/${total} · ${pct}%`].join('\n');
+};
+// Célula do How na lista 5W2H: texto, caixas marcáveis e barra no final.
+// Marcar salva no backend; Tarefas é fila compartilhada, qualquer pessoa da
+// equipe pode assinalar a evolução.
+function celulaHow(t){
+  const caixa = el('div');
+  caixa.append(el('div', t.how));
+  const itens = itensChecklist(t);
+  if (itens.length) {
+    const lista = el('div'); lista.className = 'checklist';
+    lista.onclick = e => e.stopPropagation();
+    itens.forEach((item, i) => {
+      const rotulo = el('label');
+      if (item.feito) rotulo.className = 'feito';
+      const caixaItem = marca(item.feito, `Item do checklist: ${item.texto}`, async v => {
+        caixaItem.disabled = true;
+        const novos = itens.map((x, j) => j === i ? {...x, feito:v} : x);
+        await salvar({...t, checklist:JSON.stringify(novos)}, 'tarefa');
+      });
+      rotulo.append(caixaItem, el('span', item.texto));
+      lista.append(rotulo);
+    });
+    caixa.append(lista, barraProgresso(itens));
+  }
+  return caixa;
+}
+
 const doMes = () => dados.tarefas.filter(t=>t.when.startsWith($('#mes').value)).sort((a,b)=>a.when.localeCompare(b.when));
 const valor = (t,k) => k==='when' ? dataBR(t[k]) : t[k];
 const cabecalho = () => [`Mês de referência: ${$('#mes').value ? new Date($('#mes').value+'-01T00:00').toLocaleDateString('pt-BR',{month:'long'}).toUpperCase() : 'TODOS'}`,`Área: ${$('#area').value}`,`Data: ${new Date().toLocaleDateString('pt-BR')}`];
@@ -471,28 +549,61 @@ function tarefas(){
   const topo=bloco('lin topo',COLUNAS.map(c=>c[1]));
   COLUNAS.forEach((c,i)=>topo.children[i].style.background=c[2]);
   q.append(el('h2',$('#titulo').value),bloco('info',cabecalho()),topo,...doMes().map(t=>{
-    const l=bloco('lin',COLUNAS.map(c=>valor(t,c[0])));
+    const l=el('div'); l.className='lin';
+    l.append(...COLUNAS.map(c=>{
+      if(c[0]==='how') return celulaHow(t);
+      return el('div',valor(t,c[0]));
+    }));
     l.onclick=()=>abrirTarefa(t);
     return l;
   }));
   $('#tLista').replaceChildren(q);
 }
 
-function abrirTarefa(t){
+function linhaChecklistEditor(item){
+  const linha=el('div'); linha.className='linhaC';
+  const feito=el('input'); feito.type='checkbox'; feito.checked=!!item?.feito;
+  feito.setAttribute('aria-label','Item concluído');
+  const texto=el('input'); texto.type='text'; texto.maxLength=300;
+  texto.value=item?.texto||''; texto.placeholder='Etapa do How';
+  texto.setAttribute('aria-label','Texto do item do checklist');
+  const remover=el('button','Remover'); remover.type='button';
+  remover.onclick=()=>linha.remove();
+  linha.append(feito,texto,remover);
+  return linha;
+}
+$('#checklistAdicionar').onclick=()=>{
+  const linha=linhaChecklistEditor();
+  $('#checklistEditor').append(linha);
+  linha.querySelector('input[type=text]').focus();
+};
+const checklistDoEditor=()=>[...$('#checklistEditor').children].map(linha=>({
+  texto:linha.querySelector('input[type=text]').value.trim(),
+  feito:linha.querySelector('input[type=checkbox]').checked
+})).filter(i=>i.texto);
+
+// prefill: criação assistida a partir de um problema (Dashboard/suporte).
+// Só pré-preenche; quem salva é a pessoa, revisando responsável e prazo.
+function abrirTarefa(t,prefill){
   fT.reset();
   tarefaAtual=t || {id:crypto.randomUUID(),status:'Criado',concluido:''};
   fT.who.replaceChildren(new Option('Selecione',''),...dados.agentes.map(n=>new Option(n)));
-  if(t){
-    if(!dados.agentes.includes(t.who)) fT.who.add(new Option(t.who));
-    COLUNAS.forEach(([k])=>fT[k].value=t[k]);
+  const fonte=t||prefill;
+  if(fonte){
+    if(fonte.who && !dados.agentes.includes(fonte.who)) fT.who.add(new Option(fonte.who));
+    COLUNAS.forEach(([k])=>{ if(fonte[k]!=null) fT[k].value=fonte[k]; });
   }
+  $('#checklistEditor').replaceChildren(...itensChecklist(t||{}).map(linhaChecklistEditor));
   $('#telaT').showModal();
 }
 
 fT.onsubmit=async e=>{
   e.preventDefault();
   const botao=e.submitter; botao.disabled=true;
-  if(await salvar({...tarefaAtual,...Object.fromEntries(new FormData(fT))},'tarefa')) $('#telaT').close();
+  const itens=checklistDoEditor();
+  if(itens.length>50){ avisar('Checklist pode ter no máximo 50 itens.'); botao.disabled=false; return; }
+  const reg={...tarefaAtual,...Object.fromEntries(new FormData(fT)),checklist:itens.length?JSON.stringify(itens):''};
+  if(await salvar(reg,'tarefa')) $('#telaT').close();
   botao.disabled=false;
 };
 
@@ -527,7 +638,7 @@ async function excel(){
   p.addRow([mes,'',area,'','',data]).font={bold:true};
   p.addRow([]).height=40;
   p.addImage(livro.addImage({base64:setas(),extension:'png'}),{tl:{col:0,row:2},ext:{width:1407,height:50}});
-  doMes().forEach(t=>p.addRow(COLUNAS.map(c=>valor(t,c[0]))).eachCell({includeEmpty:true},cel=>{
+  doMes().forEach(t=>p.addRow(COLUNAS.map(c=>c[0]==='how'?textoHow(t):valor(t,c[0]))).eachCell({includeEmpty:true},cel=>{
     cel.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFF4F2F3'}};
     cel.alignment={wrapText:true,vertical:'middle'};
     cel.border={bottom:{style:'thick',color:{argb:'FFFFFFFF'}}};
@@ -709,15 +820,47 @@ function painel(){
     const x=faixa({matricula:s.matricula,data:new Date()});
     return `${s.atendente} | ${x}`;
   })]);
+  // Criação assistida de tarefa 5W2H a partir do problema apontado:
+  // pré-preenche What/Why (e Where quando o problema é de uma loja/setor),
+  // sem inventar responsável nem prazo. Nada é salvo sem a pessoa revisar.
+  const periodoTxt=`no período de ${dataBR(de)||'início'} a ${dataBR(ate)||'hoje'}`;
+  const tarefaDoProblema=(nome,k,v)=>{
+    const partes=String(k).split(': ');
+    const casos={
+      'Maiores dúvidas':{what:`Reforçar orientação: ${k}`,why:`${v} acionamentos com esse motivo ${periodoTxt}.`,where:'Toda operação'},
+      'Não resolvidos por motivo':{what:`Tratar motivo não resolvido: ${k}`,why:`${v} suportes não resolvidos com esse motivo ${periodoTxt}.`,where:'Toda operação'},
+      'Tipologias de reclamação mais solicitadas':{what:`Tratar reclamações: ${k}`,why:`${v} reclamações dessa tipologia ${periodoTxt}.`,where:'Toda operação'},
+      'Recorrência de reclamação (atendente: tipologia)':{what:`Acompanhar reclamações recorrentes: ${partes.slice(1).join(': ')}`,why:`${v} reclamações de ${partes[0]} com essa tipologia ${periodoTxt}.`},
+      'Por loja':{what:`Reduzir acionamentos da loja ${k}`,why:`${v} acionamentos dessa loja ${periodoTxt}.`,where:k},
+      'Refaturamento por loja':{what:`Tratar refaturamentos da loja ${k}`,why:`${v} refaturamentos dessa loja ${periodoTxt}.`,where:k},
+      'Por atendente':{what:`Acompanhar acionamentos de ${k}`,why:`${v} acionamentos desse atendente ${periodoTxt}.`},
+      'Reclamações por atendente':{what:`Acompanhar reclamações de ${k}`,why:`${v} reclamações desse atendente ${periodoTxt}.`},
+      'Refaturamento por atendente':{what:`Acompanhar refaturamentos de ${k}`,why:`${v} refaturamentos desse atendente ${periodoTxt}.`},
+      'Serviço/tipo mais acionado':{what:`Tratar acionamentos de ${k}`,why:`${v} acionamentos desse tipo ${periodoTxt}.`,where:'Toda operação'},
+      'Recorrência (mesmo atendente e motivo)':{what:`Reforçar orientação: ${partes.slice(1).join(': ')}`,why:`${v} acionamentos de ${partes[0]} com esse motivo ${periodoTxt}.`},
+      'Pendências vencidas por setor':{what:`Tratar pendências vencidas do setor ${k}`,why:`${v} pendências vencidas nesse setor atualmente.`,where:k},
+      'Quem mais aciona (tempo de casa hoje)':{what:`Acompanhar acionamentos de ${String(k).split(' | ')[0]}`,why:`${v} acionamentos desse atendente ${periodoTxt}.`}
+    };
+    return casos[nome]||null;
+  };
+  const botaoCriarTarefa=(prefill,rotulo)=>{
+    const b=el('button','Criar tarefa'); b.type='button'; b.className='criarTarefaDash';
+    b.setAttribute('aria-label',`Criar tarefa 5W2H a partir de: ${rotulo}`);
+    b.onclick=()=>abrirTarefa(null,prefill);
+    return b;
+  };
   const num=el('div'); num.className='num';
   num.append(...totais.map(([n,v])=>{ const d=el('div',n); d.prepend(el('b',v)); return d; }));
   const graf=el('div'); graf.className='graf';
   graf.append(...blocos.filter(x=>!x[0].startsWith('Tempo de casa em')).map(([nome,linhas])=>{
     const d=el('div'), maior=Math.max(...linhas.map(x=>x[1]),1);
     d.append(el('h3',nome), ...(linhas.length?linhas.slice(0,nome.startsWith('Acionamentos por')?7:8):[['Sem dados no período',0]]).map(([k,v])=>{
-      const l=el('div'), t=el('span'), b=el('b');
+      const l=el('div'), t=el('span'), b=el('b'), rotulo=el('div');
       l.className='gl'; b.style.width=v/maior*100+'%'; t.append(b);
-      l.append(el('span',`${k} (${v})`),t);
+      rotulo.append(el('span',`${k} (${v})`));
+      const prefill=v>0 && tarefaDoProblema(nome,k,v);
+      if(prefill) rotulo.append(el('br'),botaoCriarTarefa(prefill,`${nome}: ${k}`));
+      l.append(rotulo,t);
       return l;
     }));
     return d;
@@ -725,7 +868,8 @@ function painel(){
   const semana=dia(Date.now()-6*864e5);
   const top=contar(dados.suportes.filter(s=>dia(s.data)>=semana),s=>s.motivo).slice(0,3).map(([m,v])=>{
     const c=el('div'); c.className='card'; c.style.cursor='auto';
-    c.append(el('strong',`${m} (${v})`),el('div',dados.base.find(b=>b.motivo===m)?.fluxo||acharRecl(m)?.fluxo||'Sem orientação cadastrada.'));
+    c.append(el('strong',`${m} (${v})`),el('div',dados.base.find(b=>b.motivo===m)?.fluxo||acharRecl(m)?.fluxo||'Sem orientação cadastrada.'),
+      botaoCriarTarefa({what:`Reforçar orientação: ${m}`,why:`${v} acionamentos nos últimos 7 dias.`,where:'Toda operação'},`Mais acionados nos últimos 7 dias: ${m}`));
     return c;
   });
   $('#painel').replaceChildren(num,graf,el('h3','Evolução mensal por tempo de casa'),evolucao,el('h3','Mais acionados nos últimos 7 dias'),...top);
