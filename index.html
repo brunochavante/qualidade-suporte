@@ -92,14 +92,14 @@ dialog::backdrop{background:#002a1dbb}
 /* Checklist do How e progresso da tarefa */
 .checklist{margin:6px 0;font-weight:400}
 .checklist label{display:flex;gap:6px;align-items:flex-start;padding:2px 0;cursor:pointer}
-.checklist input[type=checkbox]{margin:2px 0 0;flex:none;width:16px;height:16px}
+.checklist input[type=checkbox]{margin:2px 0 0;flex:none;width:16px;height:16px;accent-color:var(--verde)}
 .checklist .feito span{text-decoration:line-through;color:#56685f}
 .progresso{display:flex;align-items:center;gap:8px;margin-top:6px;font-weight:700}
 .progresso .trilhoP{flex:1;height:10px;background:#dde5e1;border-radius:5px;overflow:hidden}
 .progresso .trilhoP i{display:block;height:100%;background:var(--verde)}
 .card .progresso{font-size:12px}
 #checklistEditor .linhaC input[type=text]{flex:1}
-#checklistEditor .linhaC input[type=checkbox]{width:18px;height:18px;flex:none}
+#checklistEditor .linhaC input[type=checkbox]{width:18px;height:18px;flex:none;accent-color:var(--verde)}
 .criarTarefaDash{padding:2px 8px;font-size:12px;margin-top:2px}
 @media print{.criarTarefaDash{display:none!important}}
 /* Menus translúcidos */
@@ -208,8 +208,7 @@ nav{top:56px;height:calc(100vh - 56px);background:rgba(0,63,42,.85);-webkit-back
 <div id="historico" style="white-space:pre-line"></div>
 </form></dialog>
 <dialog id="telaT"><form id="fTarefa"><h1>Tarefa 5W2H</h1>
-<label>What (o que será feito?)<textarea name="what" required></textarea></label><label>Why (por que será feito?)<textarea name="why" required></textarea></label><label>Where (onde será feito?)<input name="where" required></label><label>When (quando?)<input name="when" type="date" required></label><label>Who (por quem será feito?)<select name="who" required></select></label><label>How (como será feito?)<textarea name="how" required></textarea></label>
-<fieldset><legend>Checklist do How (evolução da tarefa)</legend><div id="checklistEditor"></div><button type="button" id="checklistAdicionar">Adicionar item</button><p>Um item por etapa. Marque o que já foi concluído; a barra de progresso aparece na lista 5W2H e nas exportações.</p></fieldset>
+<label>What (o que será feito?)<textarea name="what" required></textarea></label><label>Why (por que será feito?)<textarea name="why" required></textarea></label><label>Where (onde será feito?)<input name="where" required></label><label>When (quando?)<input name="when" type="date" required></label><label>Who (por quem será feito?)<select name="who" required></select></label><fieldset><legend>How (como será feito?) — checklist de evolução</legend><div id="checklistEditor"></div><button type="button" id="checklistAdicionar">Adicionar item</button><p>Um item por etapa do How. Marque o que já foi concluído; a barra de progresso aparece na lista 5W2H e nas exportações.</p></fieldset>
 <label>How much (quanto vai custar?)<input name="howmuch" value="SEM CUSTO" required></label>
 <div class="barra"><button class="p">Finalizar</button><button type="button" id="fecharT">Cancelar</button></div></form></dialog>
 <div id="folha"></div>
@@ -504,7 +503,7 @@ const textoHow = t => {
   const itens = itensChecklist(t);
   if (!itens.length) return t.how;
   const {total, feitos, pct} = progressoChecklist(itens);
-  return [t.how, ...itens.map(i => `${i.feito ? '[x]' : '[ ]'} ${i.texto}`),
+  return [...itens.map(i => `${i.feito ? '[x]' : '[ ]'} ${i.texto}`),
     `Progresso: ${feitos}/${total} · ${pct}%`].join('\n');
 };
 // Célula do How na lista 5W2H: texto, caixas marcáveis e barra no final.
@@ -512,8 +511,9 @@ const textoHow = t => {
 // equipe pode assinalar a evolução.
 function celulaHow(t){
   const caixa = el('div');
-  caixa.append(el('div', t.how));
   const itens = itensChecklist(t);
+  // O How é o checklist; o texto antigo só aparece em tarefa sem checklist.
+  if (!itens.length) caixa.append(el('div', t.how));
   if (itens.length) {
     const lista = el('div'); lista.className = 'checklist';
     lista.onclick = e => e.stopPropagation();
@@ -596,9 +596,12 @@ function abrirTarefa(t,prefill){
   const fonte=t||prefill;
   if(fonte){
     if(fonte.who && !dados.agentes.includes(fonte.who)) fT.who.add(new Option(fonte.who));
-    COLUNAS.forEach(([k])=>{ if(fonte[k]!=null) fT[k].value=fonte[k]; });
+    COLUNAS.forEach(([k])=>{ if(fonte[k]!=null && fT[k]) fT[k].value=fonte[k]; });   // How não é campo: é o checklist
   }
-  $('#checklistEditor').replaceChildren(...itensChecklist(t||{}).map(linhaChecklistEditor));
+  const itensEditor = itensChecklist(t||{});
+  if(!itensEditor.length && fonte?.how) fonte.how.split('\n').map(s=>s.trim()).filter(Boolean)
+    .forEach(texto=>itensEditor.push({texto,feito:false}));
+  $('#checklistEditor').replaceChildren(...itensEditor.map(linhaChecklistEditor));
   $('#telaT').showModal();
 }
 
@@ -606,8 +609,9 @@ fT.onsubmit=async e=>{
   e.preventDefault();
   const botao=e.submitter; botao.disabled=true;
   const itens=checklistDoEditor();
+  if(!itens.length){ avisar('Adicione pelo menos um item no checklist do How.'); botao.disabled=false; return; }
   if(itens.length>50){ avisar('Checklist pode ter no máximo 50 itens.'); botao.disabled=false; return; }
-  const reg={...tarefaAtual,...Object.fromEntries(new FormData(fT)),checklist:itens.length?JSON.stringify(itens):''};
+  const reg={...tarefaAtual,...Object.fromEntries(new FormData(fT)),how:itens.map(i=>i.texto).join('\n'),checklist:JSON.stringify(itens)};
   // A lista filtra pelo mês do When: aponta o filtro para o mês da tarefa salva,
   // para ela aparecer na lista logo após criar/editar.
   if(reg.when) $('#mes').value=reg.when.slice(0,7);
