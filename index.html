@@ -202,6 +202,16 @@ html[data-theme=light] main section{background:rgba(255,255,255,.5);box-shadow:0
   input,select,textarea{padding:12px 14px;margin:4px 0 14px}
   .q{border-width:5px;border-radius:14px}
 }
+
+/* Velocidade percebida (31/12/2026): regras 7, 5, 3 e 1 */
+button[aria-busy=true]{opacity:.65;pointer-events:none}
+.erro-campo{display:block;color:#ff9d94;font-size:13px;margin:-6px 0 10px}
+html[data-theme=light] .erro-campo{color:#b3261e}
+input[aria-invalid=true]{border-color:#e5534b!important}
+.esqueleto{border:1px solid var(--borda);border-radius:18px;padding:18px;margin-bottom:16px;background:var(--vidro)}
+.esqueleto i{display:block;height:16px;border-radius:8px;background:rgba(127,180,155,.25);margin-bottom:12px}
+@media(prefers-reduced-motion:no-preference){.esqueleto i{animation:pulsar 1.2s ease-in-out infinite alternate}}
+@keyframes pulsar{from{opacity:.45}to{opacity:1}}
 </style>
 </head>
 <body>
@@ -1308,5 +1318,51 @@ document.querySelectorAll('[data-acao]').forEach(form=>form.onsubmit=async e=>{
 })();
 </script>
 
+
+<script>
+/* Velocidade percebida: 7 resposta imediata, 5 esqueleto, 3 validação na hora, 1 entrada flexível */
+(function(){
+  // 7: todo envio muda o botão na hora e bloqueia clique duplo
+  document.addEventListener('submit',e=>{
+    const b=e.target.querySelector('button[type=submit],button:not([type])');
+    if(!b||b.getAttribute('aria-busy')==='true')return;
+    const texto=b.textContent; b.setAttribute('aria-busy','true'); b.disabled=true; b.textContent='Salvando…';
+    setTimeout(()=>{b.removeAttribute('aria-busy');b.disabled=false;b.textContent=texto;},8000);
+    const obs=new MutationObserver(()=>{});
+    e.target.addEventListener('reset',()=>{b.removeAttribute('aria-busy');b.disabled=false;b.textContent=texto;},{once:true});
+  },true);
+  // 5: esqueleto enquanto a primeira carga não chega
+  const main=document.querySelector('main');
+  if(main&&!document.querySelector('.esqueleto')){
+    const sk=document.createElement('div'); sk.className='esqueleto'; sk.setAttribute('aria-hidden','true');
+    sk.innerHTML='<i style="width:42%"></i><i></i><i style="width:78%"></i><i style="width:60%"></i>';
+    main.prepend(sk);
+    const tirar=()=>{ if(document.querySelector('main section:not([hidden]) .card,main section:not([hidden]) table,main section:not([hidden]) form')){sk.remove();clearInterval(iv);} };
+    const iv=setInterval(tirar,400); setTimeout(()=>{sk.remove();clearInterval(iv);},15000);
+  }
+  // 1 + 3: normalizar telefone/CC e validar ao sair do campo, com exemplo
+  const soDigitos=v=>v.replace(/\D/g,'');
+  function erro(input,msg){
+    let e=input.parentElement.querySelector('.erro-campo');
+    if(msg){ if(!e){e=document.createElement('span');e.className='erro-campo';e.setAttribute('role','alert');input.after(e);} e.textContent=msg; input.setAttribute('aria-invalid','true'); }
+    else { if(e)e.remove(); input.removeAttribute('aria-invalid'); }
+  }
+  document.addEventListener('focusout',e=>{
+    const i=e.target; if(!i.name)return;
+    if(i.name==='telefone'&&i.value.trim()){
+      const d=soDigitos(i.value);
+      if(d.length===10||d.length===11) { i.value=d; erro(i,''); }
+      else erro(i,'Telefone incompleto. Exemplo: 61999998888 (DDD + número).');
+    }
+    if(i.name==='cc'&&i.value.trim()){
+      const d=soDigitos(i.value);
+      if(d.length>=6) { i.value=d; erro(i,''); }
+      else erro(i,'CC incompleta. Exemplo: só os números da conta contrato.');
+    }
+    if(i.required&&!i.value.trim()&&i.type!=='checkbox') erro(i,'Campo obrigatório.');
+    else if(i.required&&i.value.trim()&&i.name!=='telefone'&&i.name!=='cc') erro(i,'');
+  });
+})();
+</script>
 </body>
 </html>
