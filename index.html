@@ -110,6 +110,51 @@ dialog::backdrop{background:#002a1dbb}
 /* Menus translúcidos */
 header{position:sticky;top:0;z-index:8;background:rgba(0,63,42,.82);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 nav{top:56px;height:calc(100vh - 56px);background:rgba(0,63,42,.85);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+
+/* ===== Tema painel escuro (referência de Bruno, 31/12/2026) ===== */
+:root{--escuro:#06231a;--verde:#19c37d;--fundo:#04120c;--menta:#8ff5c8;--texto:#eafff3;--suave:#9db8aa;--vidro:rgba(255,255,255,.045);--borda:rgba(143,245,200,.16)}
+body{background:radial-gradient(900px 500px at 75% -10%,rgba(25,195,125,.28),transparent 60%),radial-gradient(700px 420px at 0% 0%,rgba(143,245,200,.12),transparent 55%),linear-gradient(160deg,#06231a,#04120c 55%,#030d09);color:var(--texto);min-height:100vh}
+header{background:rgba(4,18,12,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--borda);box-shadow:none}
+nav{background:rgba(4,18,12,.55);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-right:1px solid var(--borda)}
+nav button{border-radius:12px;color:var(--suave)}
+nav button:hover{background:rgba(255,255,255,.06);color:var(--texto)}
+nav button[aria-pressed=true]{background:linear-gradient(90deg,rgba(25,195,125,.35),rgba(25,195,125,.14));color:#fff;box-shadow:inset 0 0 0 1px var(--borda)}
+h1,h2,h3{color:var(--texto)}
+button{background:rgba(255,255,255,.05);color:var(--texto);border:1px solid var(--borda);border-radius:999px;padding:8px 16px}
+button:hover{filter:none;background:rgba(255,255,255,.1)}
+button.p,button[aria-pressed=true]{background:linear-gradient(135deg,#19c37d,#0e9f66);color:#04120c;font-weight:700;border-color:transparent}
+nav button[aria-pressed=true]{color:#fff}
+input,select,textarea{background:rgba(255,255,255,.05);color:var(--texto);border:1px solid var(--borda);border-radius:12px;color-scheme:dark}
+input::placeholder,textarea::placeholder{color:#6f8a7c}
+select option{background:#06231a;color:var(--texto)}
+.card{background:var(--vidro);border:1px solid var(--borda);border-left:3px solid var(--verde);border-radius:16px;color:var(--texto);box-shadow:0 12px 28px rgba(0,0,0,.35)}
+.card.vencido{background:rgba(179,38,30,.16)} .card.perto{background:rgba(199,119,0,.16)}
+.kb .col{background:rgba(255,255,255,.025);border:1px solid var(--borda);border-radius:18px;padding:6px}
+.col h2{border-radius:12px}
+table{background:transparent;color:var(--texto)}
+th{background:rgba(25,195,125,.18);color:var(--menta)}
+th,td{border-bottom:1px solid rgba(143,245,200,.1)}
+tr.feito{background:rgba(255,255,255,.04);color:var(--suave)}
+.tab{background:var(--vidro);border:1px solid var(--borda);border-radius:18px;padding:6px}
+.num div{background:var(--vidro);border:1px solid var(--borda);border-radius:18px;color:var(--suave);box-shadow:0 12px 28px rgba(0,0,0,.35)}
+.num b{color:#fff;font-weight:600}
+.graf>div,.graf section{background:var(--vidro);border:1px solid var(--borda);border-radius:18px;padding:14px}
+.gl b{background:linear-gradient(90deg,#0e9f66,var(--menta));border-radius:999px}
+.trilho{background:rgba(255,255,255,.08);border-radius:999px}.trilho i{border-radius:999px;background:linear-gradient(90deg,#0e9f66,var(--menta))}
+dialog{background:#07231a;color:var(--texto);border:1px solid var(--borda);border-top:1px solid var(--borda);border-radius:20px}
+dialog::backdrop{background:rgba(2,10,6,.72);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+form.login{background:var(--vidro);border:1px solid var(--borda);border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.5);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.cal{background:var(--vidro);border:1px solid var(--borda);border-radius:18px}
+.cal>div{border-color:rgba(143,245,200,.1)} .cal>b{color:var(--suave)} .cal .fds{background:rgba(255,255,255,.03)}
+#etapas span{background:rgba(255,255,255,.07);color:var(--suave)}
+#etapas span[aria-current]{background:linear-gradient(135deg,#19c37d,#0e9f66);color:#04120c}
+#cadastrados summary{background:rgba(255,255,255,.06);border:1px solid var(--borda);border-radius:12px}
+.checklist .feito span{color:var(--suave)}
+.progresso .trilhoP{background:rgba(255,255,255,.1)}
+#carregando{background:rgba(7,35,26,.9);color:var(--texto);border-color:var(--borda)}
+/* Folha 5W2H continua clara: é o documento do contratante (tela, PDF, impressão) */
+.q{background:#fff;color:#000}
+@media print{body{background:#fff;color:#000}header,nav,.barra{display:none!important}}
 </style>
 </head>
 <body>
