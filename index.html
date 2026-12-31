@@ -1060,11 +1060,11 @@ function painel(){
   const graf=el('div'); graf.className='graf';
   graf.append(...blocos.filter(x=>!x[0].startsWith('Tempo de casa em')).map(([nome,linhas])=>{
     const d=el('div'), maior=Math.max(...linhas.map(x=>x[1]),1);
-    d.append(el('h3',nome), ...(linhas.length?linhas.slice(0,nome.startsWith('Acionamentos por')?7:8):[['Sem dados no período',0]]).map(([k,v])=>{
+    d.append(el('h3',nome), ...(linhas.length?linhas.slice(0,nome.startsWith('Acionamentos por')?7:8):[['Sem dados no período',0]]).map(([k,v],indice)=>{
       const l=el('div'), t=el('span'), b=el('b'), rotulo=el('div');
       l.className='gl'; b.style.width=v/maior*100+'%'; t.append(b);
       rotulo.append(el('span',`${k} (${v})`));
-      const prefill=v>0 && tarefaDoProblema(nome,k,v);
+      const prefill=v>0 && indice===0 && ['Serviço/tipo mais acionado','Maiores dúvidas','Tipologias de reclamação mais solicitadas'].includes(nome) && tarefaDoProblema(nome,k,v);
       if(prefill) rotulo.append(el('br'),botaoCriarTarefa(prefill,`${nome}: ${k}`));
       l.append(rotulo,t);
       return l;
@@ -1074,8 +1074,7 @@ function painel(){
   const semana=dia(Date.now()-6*864e5);
   const top=contar(dados.suportes.filter(s=>dia(s.data)>=semana),s=>s.motivo).slice(0,3).map(([m,v])=>{
     const c=el('div'); c.className='card'; c.style.cursor='auto';
-    c.append(el('strong',`${m} (${v})`),
-      botaoCriarTarefa({what:`Reforçar orientação: ${m}`,why:`${v} acionamentos nos últimos 7 dias.`,where:'Toda operação'},`Mais acionados nos últimos 7 dias: ${m}`));
+    c.append(el('strong',`${m} (${v})`));
     return c;
   });
   $('#painel').replaceChildren(num,graf,el('h3','Evolução mensal por tempo de casa'),evolucao,el('h3','Mais acionados nos últimos 7 dias'),...top);
