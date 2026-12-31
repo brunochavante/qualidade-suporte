@@ -221,6 +221,10 @@ html[data-theme=light] .col h2{color:#0b2a1e}
 /* Velocidade percebida restante: Mais opções e etapas reais */
 details.mais summary{cursor:pointer;padding:10px 16px;border:1px solid var(--borda);border-radius:999px}
 details.mais[open] summary{margin-bottom:8px}
+
+/* Conteúdo nunca ultrapassa o card (links longos quebram) */
+.card,.num div,main section,td,th{overflow-wrap:anywhere;word-break:break-word;min-width:0}
+.card a{overflow-wrap:anywhere}
 </style>
 </head>
 <body>
