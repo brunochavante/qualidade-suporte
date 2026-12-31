@@ -236,6 +236,19 @@ html[data-theme=light] dialog{background:#f2faf4;color:#0b2a1e;border-color:rgba
 html[data-theme=light] dialog label,html[data-theme=light] dialog h1,html[data-theme=light] dialog p,html[data-theme=light] dialog legend{color:#0b2a1e}
 html[data-theme=light] dialog::backdrop{background:rgba(11,60,40,.35)}
 dialog label{color:var(--texto)}
+
+/* Transições aprendidas (31/12/2026): resposta tátil, entrada suave, janela que cresce */
+button{transition:transform .18s cubic-bezier(.3,.7,.2,1),background .25s,color .25s,border-color .25s}
+button:active{transform:scale(.97)}
+@media(prefers-reduced-motion:no-preference){
+  main section,.card,.k{animation:entra .45s cubic-bezier(.3,.7,.2,1) both}
+  dialog[open]{animation:cresce .3s cubic-bezier(.2,.9,.3,1.15) both;transform-origin:50% 40%}
+  .esqueleto i{background:linear-gradient(100deg,rgba(127,180,155,.18) 30%,rgba(127,180,155,.42) 50%,rgba(127,180,155,.18) 70%);background-size:300% 100%;animation:brilho 1.2s linear infinite}
+}
+@keyframes entra{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes cresce{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
+@keyframes brilho{from{background-position:100% 0}to{background-position:-50% 0}}
+nav button,aside button{transition:background .3s,color .3s,transform .18s}
 </style>
 </head>
 <body>
