@@ -176,6 +176,11 @@ html[data-theme=light] h1,html[data-theme=light] h2,html[data-theme=light] h3{co
 #temaBtn{position:fixed;left:14px;bottom:14px;z-index:120;border-radius:999px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer;background:rgba(7,35,26,.88);color:#eafff3;border:1px solid rgba(143,245,200,.35);box-shadow:0 10px 26px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 html[data-theme=light] #temaBtn{background:rgba(255,255,255,.85);color:#0b2a1e;border-color:rgba(14,159,102,.35)}
 @media print{#temaBtn{display:none!important}}
+
+/* Contraste: fundo claro nunca com fonte clara (correção 31/12/2026) */
+.cal .ev{color:#0b2a1e}
+.card.vencido,.card.perto{color:#0b2a1e}
+html[data-theme=light] .card.vencido,html[data-theme=light] .card.perto{color:#0b2a1e}
 </style>
 </head>
 <body>
