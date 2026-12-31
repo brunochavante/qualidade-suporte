@@ -270,10 +270,15 @@ button{white-space:nowrap}
 /* Dashboard: números centralizados */
 .num div{text-align:center}
 .num b{text-align:center}
+
+/* Olhinho da senha */
+.olho{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:0;cursor:pointer;font-size:18px;padding:6px}
+.campo-senha{position:relative;display:block}
+.campo-senha input{padding-right:44px!important;width:100%}
 </style>
 </head>
 <body>
-<header><span><img src="logo.png" alt="Qualidade no suporte" onerror="this.replaceWith(this.alt)"></span><span><strong id="agente"></strong> <button id="sair" type="button" hidden>Sair</button></span></header>
+<header><span><img src="logo.png" alt="Qualidade no suporte" onerror="this.replaceWith(this.alt)"></span><span><strong id="agente"></strong> <button id="trocarSenha" type="button" hidden>Alterar senha</button> <button id="sair" type="button" hidden>Sair</button></span></header>
 <form class="login" id="login">
 <h1>Entrar</h1>
 <label>Matrícula<input name="matricula" required autocomplete="off"></label>
@@ -1262,7 +1267,7 @@ $('#login').onsubmit=async e=>{
   if(!s) return;
   sessao=s; e.target.reset(); e.target.hidden=true; $('#app').hidden=false;
   $('#agente').textContent=s.nome;
-  $('#sair').hidden=false;
+  $('#sair').hidden=false; $('#trocarSenha').hidden=false;
   aplicarPermissoes();
   await carregar();
 };
@@ -1386,7 +1391,7 @@ if(typeof document!=='undefined')(function(){
     });
   }
   document.addEventListener('pointerdown',e=>{
-    const b=e.target.closest('button'); if(!b||!/excluir|apagar/i.test(b.textContent))return;
+    const b=e.target.closest('button'); if(!b||!/excluir|apagar|remover/i.test(b.textContent))return;
     b.classList.add('segurar','segurando'); b.dataset.segurando='1';
     b._t=setTimeout(()=>{b.dataset.confirmado='1';b.classList.remove('segurando');b.click();},1250);
   },true);
@@ -1395,13 +1400,41 @@ if(typeof document!=='undefined')(function(){
     clearTimeout(b._t); b.classList.remove('segurando'); delete b.dataset.segurando;
   },true));
   document.addEventListener('click',e=>{
-    const b=e.target.closest('button'); if(!b||!/excluir|apagar/i.test(b.textContent))return;
+    const b=e.target.closest('button'); if(!b||!/excluir|apagar|remover/i.test(b.textContent))return;
     if(b.dataset.confirmado){delete b.dataset.confirmado;return;}
     e.preventDefault(); e.stopImmediatePropagation();
     if(typeof avisar==='function')avisar('Segure o botão para confirmar a exclusão.');
     else if(typeof msg==='function')msg('Segure o botão para confirmar a exclusão.',true);
   },true);
 })();
+
+
+/* Olhinho para ver a senha digitada */
+if(typeof document!=='undefined')(function(){
+  function porOlho(){
+    document.querySelectorAll('input[type=password]:not([data-olho])').forEach(i=>{
+      i.dataset.olho='1';
+      const w=document.createElement('span'); w.className='campo-senha';
+      i.parentNode.insertBefore(w,i); w.append(i);
+      const b=document.createElement('button'); b.type='button'; b.className='olho'; b.textContent='👁';
+      b.setAttribute('aria-label','Mostrar senha');
+      b.onclick=()=>{const v=i.type==='password'; i.type=v?'text':'password'; b.setAttribute('aria-label',v?'Ocultar senha':'Mostrar senha');};
+      w.append(b);
+    });
+  }
+  porOlho(); new MutationObserver(porOlho).observe(document.body,{childList:true,subtree:true});
+})();
+
+
+document.addEventListener('click',async e=>{
+  if(e.target.id!=='trocarSenha')return;
+  const atual=prompt('Senha atual:'); if(!atual)return;
+  const nova=prompt('Nova senha (mínimo 8 caracteres):'); if(!nova)return;
+  if(nova.length<8){avisar('A nova senha precisa de pelo menos 8 caracteres.');return;}
+  const conf=prompt('Repita a nova senha:'); if(conf!==nova){avisar('As senhas não conferem.');return;}
+  try{ await api('trocarSenha',{senhaAtual:atual,novaSenha:nova}); avisar('Senha alterada. Use a nova senha no próximo acesso.'); }
+  catch(err){ avisar(err.message||'Não foi possível alterar a senha.'); }
+});
 
 </script>
 
