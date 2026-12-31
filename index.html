@@ -266,6 +266,10 @@ table{min-width:640px}
 .rolagem,main section{overflow-x:auto}
 button{white-space:nowrap}
 .linhaC button{flex:none}
+
+/* Dashboard: números centralizados */
+.num div{text-align:center}
+.num b{text-align:center}
 </style>
 </head>
 <body>
@@ -1070,7 +1074,7 @@ function painel(){
   const semana=dia(Date.now()-6*864e5);
   const top=contar(dados.suportes.filter(s=>dia(s.data)>=semana),s=>s.motivo).slice(0,3).map(([m,v])=>{
     const c=el('div'); c.className='card'; c.style.cursor='auto';
-    c.append(el('strong',`${m} (${v})`),el('div',dados.base.find(b=>b.motivo===m)?.fluxo||acharRecl(m)?.fluxo||'Sem orientação cadastrada.'),
+    c.append(el('strong',`${m} (${v})`),
       botaoCriarTarefa({what:`Reforçar orientação: ${m}`,why:`${v} acionamentos nos últimos 7 dias.`,where:'Toda operação'},`Mais acionados nos últimos 7 dias: ${m}`));
     return c;
   });
