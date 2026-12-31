@@ -217,6 +217,10 @@ input[aria-invalid=true]{border-color:#e5534b!important}
 html[data-theme=light] .num b{color:#0b2a1e}
 html[data-theme=light] .num div{color:#3d574b}
 html[data-theme=light] .col h2{color:#0b2a1e}
+
+/* Velocidade percebida restante: Mais opções e etapas reais */
+details.mais summary{cursor:pointer;padding:10px 16px;border:1px solid var(--borda);border-radius:999px}
+details.mais[open] summary{margin-bottom:8px}
 </style>
 </head>
 <body>
@@ -289,7 +293,7 @@ html[data-theme=light] .col h2{color:#0b2a1e}
 <section id="config" hidden>
 <h1>Configurações</h1>
 <h3>Pipelines</h3><label>Ambiente<select id="amb"><option value="suporte">Suporte de atendimento</option><option value="tarefas">Tarefas do grupo de trabalho</option><option value="refat">Refaturamento</option><option value="pend">Atendimentos pendentes</option></select></label>
-<div id="colunas"></div><div class="barra"><button id="novaColuna">Adicionar coluna</button><button class="p" id="salvarPipe">Salvar pipeline</button></div>
+<div id="colunas"></div><div class="barra"><details class="mais"><summary>Mais opções</summary><button id="novaColuna">Adicionar coluna</button></details><button class="p" id="salvarPipe">Salvar pipeline</button></div>
 <form data-acao="ajuste" id="fAjuste"><h3>Tarefa automática</h3><label>Repetições do mesmo motivo<input name="repeticoes" type="number" min="2" required></label><label>Dentro de quantos dias<input name="dias" type="number" min="1" required></label><button class="p">Salvar regra</button></form>
 <form id="fLote"><h3>Cadastrar atendentes</h3>
 <div class="barra filtros"><label>Quantos atendentes<input id="qtd" type="number" min="1" max="30" value="1"></label><label>Loja<input name="loja" list="dlLojas" required></label><label>Líder<input name="lider"></label><label>Supervisor<input name="supervisor"></label></div>
@@ -306,7 +310,7 @@ html[data-theme=light] .col h2{color:#0b2a1e}
 <label>Atendente<input name="atendente" list="dlAtendentes" required placeholder="Digite o nome ou a matrícula"></label><datalist id="dlAtendentes"></datalist>
 <p id="loja"></p>
 <label>Tipo<select name="tipo"><option>Dúvidas</option><option>Refaturamento</option><option>Reclamação</option></select></label>
-<label>Canal<select name="canal" required><option value="">Não informado (registro antigo)</option><option>WhatsApp</option><option>Telefone</option></select></label>
+<label>Canal<select name="canal" required><option value="">Não informado (registro antigo)</option><option selected>WhatsApp</option><option>Telefone</option></select></label>
 <fieldset id="ref" hidden disabled><label>Conta Contrato (CC)<input name="cc" required></label><label><input type="checkbox" name="dcc"> Fatura DCC</label><br><label><input type="checkbox" name="paga"> Fatura paga</label><br><label><input type="checkbox" name="media"> Leitura pela média</label><br><label><input type="checkbox" name="mmgd"> MMGD</label><br><label><input type="checkbox" name="ajuste"> Tem ajuste</label><br><label><input type="checkbox" name="troca"> Troca de medidor</label><br><label><input type="checkbox" name="rota"> Rota de faturamento</label><br><label>Fatura reclamada (vencimento e valor)<input name="fatura" required></label><label>Data da foto e leitura apresentada<input name="foto"></label><label>Análise feita<textarea name="analise" required></textarea></label><strong>Atenção! Enviar foto do medidor.</strong><br><button value="Refaturar" class="p">Enviar para Refaturamento</button></fieldset>
 <label>Motivo<input name="motivo" list="dlMotivos" required></label><datalist id="dlMotivos"></datalist>
 <p id="fluxo"></p>
@@ -1366,6 +1370,26 @@ document.querySelectorAll('[data-acao]').forEach(form=>form.onsubmit=async e=>{
     }
     if(i.required&&!i.value.trim()&&i.type!=='checkbox') erro(i,'Campo obrigatório.');
     else if(i.required&&i.value.trim()&&i.name!=='telefone'&&i.name!=='cc') erro(i,'');
+  });
+})();
+</script>
+
+<script>
+/* Velocidade percebida: 2 trabalho visível e 9 espera com prazo nas exportações */
+(function(){
+  [['dPdf','Gerando PDF…'],['dXlsx','Gerando Excel…']].forEach(([id,txt])=>{
+    const b=document.getElementById(id); if(!b)return;
+    b.addEventListener('click',()=>{
+      if(b.getAttribute('aria-busy')==='true')return;
+      const original=b.textContent, inicio=Date.now();
+      b.setAttribute('aria-busy','true'); b.disabled=true; b.textContent='Preparando dados…';
+      const t1=setTimeout(()=>{b.textContent=txt;},600);
+      const t2=setTimeout(()=>{b.textContent=txt+' (pode levar alguns segundos)';},10000);
+      const fim=setInterval(()=>{
+        if(Date.now()-inicio>2500){clearInterval(fim);clearTimeout(t1);clearTimeout(t2);
+          b.removeAttribute('aria-busy');b.disabled=false;b.textContent=original;}
+      },500);
+    });
   });
 })();
 </script>
