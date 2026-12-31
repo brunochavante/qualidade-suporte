@@ -255,6 +255,17 @@ nav button,aside button{transition:background .3s,color .3s,transform .18s}
 button.segurar{position:relative;overflow:hidden}
 button.segurar::before{content:"";position:absolute;inset:0;background:rgba(201,111,90,.45);transform:scaleX(0);transform-origin:left;transition:transform .3s ease-out}
 button.segurar.segurando::before{transform:scaleX(1);transition:transform 1.2s linear}
+
+/* Sombra suave profissional + tabela sem quebrar palavra por letra */
+*{box-shadow:none!important}
+main section,.card,.k,form.lg,dialog{box-shadow:0 6px 18px rgba(4,40,26,.08)!important}
+#temaBtn{box-shadow:0 4px 14px rgba(4,40,26,.12)!important}
+th,td{overflow-wrap:normal;word-break:normal;white-space:nowrap}
+td a{overflow-wrap:anywhere;word-break:break-word}
+table{min-width:640px}
+.rolagem,main section{overflow-x:auto}
+button{white-space:nowrap}
+.linhaC button{flex:none}
 </style>
 </head>
 <body>
