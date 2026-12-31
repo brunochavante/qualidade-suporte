@@ -249,6 +249,12 @@ button:active{transform:scale(.97)}
 @keyframes cresce{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
 @keyframes brilho{from{background-position:100% 0}to{background-position:-50% 0}}
 nav button,aside button{transition:background .3s,color .3s,transform .18s}
+
+/* Botão ímã (só computador) e segurar pra confirmar exclusão */
+@media(hover:hover) and (pointer:fine){button.ima{transition:transform .5s cubic-bezier(.2,.9,.3,1.4)}}
+button.segurar{position:relative;overflow:hidden}
+button.segurar::before{content:"";position:absolute;inset:0;background:rgba(201,111,90,.45);transform:scaleX(0);transform-origin:left;transition:transform .3s ease-out}
+button.segurar.segurando::before{transform:scaleX(1);transition:transform 1.2s linear}
 </style>
 </head>
 <body>
@@ -1353,6 +1359,35 @@ document.querySelectorAll('[data-acao]').forEach(form=>form.onsubmit=async e=>{
   };
   rotulo(); document.body.append(b);
 })();
+
+/* Ímã no computador + segurar pra confirmar (31/12/2026) */
+(function(){
+  if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+    document.querySelectorAll('button.p,.btn').forEach(b=>{
+      b.classList.add('ima');
+      b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();
+        b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.28}px)`;});
+      b.addEventListener('pointerleave',()=>b.style.transform='');
+    });
+  }
+  document.addEventListener('pointerdown',e=>{
+    const b=e.target.closest('button'); if(!b||!/excluir|apagar/i.test(b.textContent))return;
+    b.classList.add('segurar','segurando'); b.dataset.segurando='1';
+    b._t=setTimeout(()=>{b.dataset.confirmado='1';b.classList.remove('segurando');b.click();},1250);
+  },true);
+  ['pointerup','pointerleave','pointercancel'].forEach(ev=>document.addEventListener(ev,e=>{
+    const b=e.target.closest&&e.target.closest('button'); if(!b||!b.dataset.segurando)return;
+    clearTimeout(b._t); b.classList.remove('segurando'); delete b.dataset.segurando;
+  },true));
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('button'); if(!b||!/excluir|apagar/i.test(b.textContent))return;
+    if(b.dataset.confirmado){delete b.dataset.confirmado;return;}
+    e.preventDefault(); e.stopImmediatePropagation();
+    if(typeof avisar==='function')avisar('Segure o botão para confirmar a exclusão.');
+    else if(typeof msg==='function')msg('Segure o botão para confirmar a exclusão.',true);
+  },true);
+})();
+
 </script>
 
 
