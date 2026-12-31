@@ -1072,9 +1072,10 @@ function painel(){
     return d;
   }));
   const semana=dia(Date.now()-6*864e5);
-  const top=contar(dados.suportes.filter(s=>dia(s.data)>=semana),s=>s.motivo).slice(0,3).map(([m,v])=>{
+  const top=contar(dados.suportes.filter(s=>dia(s.data)>=semana),s=>s.motivo).slice(0,1).map(([m,v])=>{
     const c=el('div'); c.className='card'; c.style.cursor='auto';
-    c.append(el('strong',`${m} (${v})`));
+    c.append(el('strong',`${m} (${v})`),
+      botaoCriarTarefa({what:`Reforçar orientação: ${m}`,why:`${v} acionamentos nos últimos 7 dias.`,where:'Toda operação'},`Mais acionados nos últimos 7 dias: ${m}`));
     return c;
   });
   $('#painel').replaceChildren(num,graf,el('h3','Evolução mensal por tempo de casa'),evolucao,el('h3','Mais acionados nos últimos 7 dias'),...top);
