@@ -410,6 +410,11 @@ html[data-theme=light] main section,html[data-theme=light] .card,html[data-theme
 .kb{scrollbar-width:none;-ms-overflow-style:none;padding:4px 2px 14px}
 .kb::-webkit-scrollbar{display:none}
 .kb .col{min-height:380px;border-radius:18px}
+
+/* Ações do suporte organizadas */
+.acoes-suporte{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.acoes-suporte button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px}
+.acoes-suporte .finalizar{grid-column:1/-1}
 </style>
 </head>
 <body>
@@ -510,7 +515,7 @@ html[data-theme=light] main section,html[data-theme=light] .card,html[data-theme
 <label>Observação<textarea name="obs"></textarea></label>
 <label><input type="checkbox" id="naoResolvido"> Não solucionado</label>
 <fieldset id="extra" hidden disabled><input name="setor" placeholder="Setor responsável" required><input name="responsavel" placeholder="Responsável" required><label>Prazo para resposta<input name="prazo" type="datetime-local"></label><label>Avisar quantas horas antes<input name="antecedencia" type="number" min="0" value="2"></label><label>Telefone da área<input name="telefone" type="tel"></label><a id="ligar">Ligar para a área</a><label>Registro da ligação<textarea name="nota" placeholder="Com quem falou e o retorno"></textarea></label><textarea name="solicitacao" placeholder="Descreva a solicitação" required></textarea></fieldset>
-<div class="barra"><button class="p" value="Concluído">Finalizar atendimento</button><button value="Pendente">Atendimentos pendentes</button><button type="button" id="abrirDoSuporte">Abrir tarefa</button><button type="button" id="zap">Compartilhar no WhatsApp</button><button type="button" id="copiar">Copiar resposta</button><button type="button" id="fechar">Cancelar</button></div>
+<div class="barra acoes-suporte"><button class="p finalizar" value="Concluído"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg> Finalizar atendimento</button><button value="Pendente"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Pendência</button><button type="button" id="abrirDoSuporte"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg> Abrir tarefa</button><button type="button" id="zap" aria-label="Compartilhar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.6l6.8-4.2M8.6 13.4l6.8 4.2"/></svg> Compartilhar</button><button type="button" id="copiar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg> Copiar</button><button type="button" id="fechar">Cancelar</button></div>
 <div id="historico" style="white-space:pre-line"></div>
 </form></dialog>
 <dialog id="telaT"><form id="fTarefa"><h1>Tarefa 5W2H</h1>
