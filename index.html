@@ -423,6 +423,11 @@ nav button.salta svg{animation:salto-icone .3s cubic-bezier(.2,.9,.25,1.4)}
 @keyframes salto-icone{0%{transform:translateY(0)}40%{transform:translateY(-4px) scale(1.12)}100%{transform:none}}
 body:has(dialog[open]) nav{opacity:.25;pointer-events:none}
 @media(prefers-reduced-motion:reduce){nav button.salta svg{animation:none}}
+
+/* Botão principal nunca some, nem desativado, nos dois temas */
+button.p,button.p:disabled,.btn,.btn:disabled{background:linear-gradient(135deg,#19c37d,#0e9f66)!important;color:#04120c!important;opacity:1}
+button.p:disabled,.btn:disabled{opacity:.78;cursor:wait}
+html[data-theme=light] button.p,html[data-theme=light] button.p:disabled,html[data-theme=light] .btn,html[data-theme=light] .btn:disabled{color:#fff!important}
 </style>
 </head>
 <body>
