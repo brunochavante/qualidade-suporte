@@ -315,12 +315,19 @@ header>span:first-child{font-size:22px;font-weight:700;display:block}
 header>span:last-child{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:6px}
 #agente{width:100%;font-size:13px;letter-spacing:.04em;text-transform:uppercase;opacity:.75}
 #trocarSenha,#sair{border-radius:999px;padding:9px 18px}
+
+/* Login igual ao da monitoria, sem título duplicado no topo */
+body:has(#login:not([hidden])) header{display:none}
+form.login{width:min(92vw,430px);margin:9vh auto;padding:30px 28px;border-radius:24px}
+form.login h1{font-size:30px;margin:0 0 6px}
+form.login p{opacity:.75;margin:0 0 18px}
+form.login button.p{width:100%;padding:15px;border-radius:999px;margin-top:14px}
 </style>
 </head>
 <body>
 <header><span><img src="logo.png" alt="Qualidade no suporte" onerror="this.replaceWith(this.alt)"></span><span><strong id="agente"></strong> <button id="trocarSenha" type="button" hidden>Alterar senha</button> <button id="sair" type="button" hidden>Sair</button></span></header>
 <form class="login" id="login">
-<h1>Entrar</h1>
+<h1>Qualidade no suporte</h1><p>Acesse com sua matrícula e senha.</p>
 <label class="flutua"><span>Digite sua matrícula</span><input name="matricula" required autocomplete="off"></label>
 <label class="flutua"><span>Digite sua senha</span><input name="senha" id="senhaLogin" type="password" required autocomplete="off"></label><label class="mostrar-senha"><input type="checkbox" onchange="document.getElementById('senhaLogin').type=this.checked?'text':'password'"> Mostrar senha</label>
 <button class="p">Entrar</button>
