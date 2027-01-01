@@ -311,7 +311,7 @@ form.lg .btn,form .btn{position:relative;z-index:1}
 <form class="login" id="login">
 <h1>Entrar</h1>
 <label class="flutua"><span>Digite sua matrícula</span><input name="matricula" required autocomplete="off"></label>
-<label class="flutua"><span>Digite sua senha</span><input name="senha" type="password" required autocomplete="off"></label>
+<label class="flutua"><span>Digite sua senha</span><input name="senha" id="senhaLogin" type="password" required autocomplete="off"></label><label class="mostrar-senha"><input type="checkbox" onchange="document.getElementById('senhaLogin').type=this.checked?'text':'password'"> Mostrar senha</label>
 <button class="p">Entrar</button>
 </form>
 <div id="alertas" role="alert" hidden></div>
@@ -1441,7 +1441,7 @@ if(typeof document!=='undefined')(function(){
 /* Olhinho para ver a senha digitada */
 if(typeof document!=='undefined')(function(){
   function porOlho(){
-    document.querySelectorAll('input[type=password]:not([data-olho])').forEach(i=>{
+    document.querySelectorAll('input[type=password]:not([data-olho]):not(.flutua input)').forEach(i=>{
       i.dataset.olho='1';
       const w=document.createElement('span'); w.className='campo-senha';
       i.parentNode.insertBefore(w,i); w.append(i);
