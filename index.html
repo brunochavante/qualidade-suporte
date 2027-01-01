@@ -99,7 +99,7 @@ dialog::backdrop{background:#002a1dbb}
 .calnav button{width:44px;height:44px;border-radius:50%;background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.01) 45%),#1d4a36;border:1px solid rgba(255,255,255,.14);box-shadow:9px 9px 18px #030d07,-9px -9px 18px #265c44,inset 0 1px 0 rgba(255,255,255,.16);color:var(--texto);font-size:20px;cursor:pointer}
 .calnum{font-size:64px;line-height:1.05;margin:14px 0 2px;font-weight:650;letter-spacing:-2px}
 .caldata{color:var(--suave);margin:0 0 16px}
-.caltrilha{display:grid;grid-template-columns:repeat(7,1fr);background:#0a2115;border:1px solid rgba(0,0,0,.35);border-radius:28px;padding:14px 8px;box-shadow:inset 6px 6px 12px rgba(0,0,0,.55),inset -4px -4px 10px rgba(143,245,200,.10);text-align:center;gap:2px}
+.caltrilha{display:grid;grid-template-columns:repeat(7,1fr);background:#0a2115;border:1px solid rgba(0,0,0,.35);border-radius:9px;padding:14px 8px;box-shadow:inset 6px 6px 12px rgba(0,0,0,.55),inset -4px -4px 10px rgba(143,245,200,.10);text-align:center;gap:2px}
 .caltrilha .caldia{border:0;background:transparent;box-shadow:none;padding:9px 0;border-radius:999px;color:var(--texto);cursor:pointer;font-size:15px;min-height:64px}
 .caldia small{display:block;color:var(--suave);font-size:11px;margin-bottom:3px}
 .caldia i{display:block;width:5px;height:5px;border-radius:50%;background:#19c37d;margin:4px auto 0}
@@ -155,7 +155,7 @@ button{background:rgba(255,255,255,.05);color:var(--texto);border:1px solid var(
 button:hover{filter:none;background:rgba(255,255,255,.1)}
 button.p,button[aria-pressed=true]{background:linear-gradient(135deg,#19c37d,#0e9f66);background:linear-gradient(135deg in oklch,#19c37d,#0e9f66);color:#04120c;font-weight:700;border-color:transparent}
 nav button[aria-pressed=true]{color:#fff}
-input,select,textarea{background:rgba(255,255,255,.05);color:var(--texto);border:1px solid var(--borda);border-radius:12px;color-scheme:dark}
+input,select,textarea{background:rgba(255,255,255,.05);color:var(--texto);border:1px solid var(--borda);border-radius:9px;color-scheme:dark}
 input::placeholder,textarea::placeholder{color:#6f8a7c}
 select option{background:#06231a;color:var(--texto)}
 .card{background:var(--vidro);border:1px solid var(--borda);border-left:3px solid var(--verde);border-radius:16px;color:var(--texto);box-shadow:0 2px 4px rgba(0,0,0,.18),0 12px 28px rgba(2,24,15,.32),0 28px 56px rgba(2,24,15,.22)}
@@ -390,8 +390,8 @@ nav button{background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,
 nav button:hover{background:#1d4634;color:#fff}
 nav button[aria-pressed=true]{background:linear-gradient(135deg,#19c37d,#0e9f66);background:linear-gradient(135deg in oklch,#19c37d,#0e9f66);color:#04120c;box-shadow:0 0 16px rgba(25,195,125,.50),6px 6px 14px #030805}
 main section,.card,.graf>div,.graf section,.cal,.tab,.kb .col,form.login{position:relative;z-index:1;isolation:isolate;background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.03) 45%,rgba(0,0,0,.10)),#143527;border:1px solid rgba(255,255,255,.20);border-radius:27px;box-shadow:16px 16px 34px #030d07,-16px -16px 34px #1d4a36,inset 0 1px 0 rgba(255,255,255,.32)!important;-webkit-backdrop-filter:none;backdrop-filter:none}dialog{isolation:isolate;background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.03) 45%,rgba(0,0,0,.10)),#143527;border:1px solid rgba(255,255,255,.20);border-radius:27px;box-shadow:16px 16px 34px #030d07,-16px -16px 34px #1d4a36,inset 0 1px 0 rgba(255,255,255,.32)!important;-webkit-backdrop-filter:none;backdrop-filter:none}
-.num div{position:relative;z-index:1;isolation:isolate;background:linear-gradient(145deg,rgba(255,255,255,.32),rgba(255,255,255,.05) 45%,rgba(0,0,0,.10)),linear-gradient(135deg,#19c37d,#0e9f66);border:1px solid rgba(255,255,255,.25);border-radius:22px;box-shadow:12px 12px 26px #030d07,-12px -12px 26px #1d4a36,inset 0 1px 0 rgba(255,255,255,.40)!important;color:#ffffff;text-align:center}.num b{color:#ffffff}
-.card{border-left:1px solid rgba(255,255,255,.20)}
+.num div{position:relative;z-index:1;isolation:isolate;background:linear-gradient(145deg,rgba(255,255,255,.32),rgba(255,255,255,.05) 45%,rgba(0,0,0,.10)),linear-gradient(135deg,#19c37d,#0e9f66);border:1px solid rgba(255,255,255,.25);border-radius:9px;box-shadow:12px 12px 26px #030d07,-12px -12px 26px #1d4a36,inset 0 1px 0 rgba(255,255,255,.40)!important;color:#ffffff;text-align:center}.num b{color:#ffffff}
+.card{border-left:1px solid rgba(255,255,255,.20);border-radius:20px}
 .card.vencido{background:#2a1712}.card.perto{background:#2a2110}
 input,select,textarea{background:#0a2115;border:1px solid rgba(0,0,0,.35);box-shadow:inset 6px 6px 12px rgba(0,0,0,.55),inset -4px -4px 10px rgba(143,245,200,.10)}
 button{background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.01) 45%),#1d4a36;border:1px solid rgba(255,255,255,.14);box-shadow:9px 9px 18px #030d07,-9px -9px 18px #265c44,inset 0 1px 0 rgba(255,255,255,.16)}
@@ -409,7 +409,7 @@ html[data-theme=light] nav button{background:linear-gradient(145deg,rgba(255,255
 html[data-theme=light] nav button[aria-pressed=true]{background:linear-gradient(135deg,#19c37d,#0e9f66);background:linear-gradient(135deg in oklch,#19c37d,#0e9f66);color:#fff;box-shadow:2px 3px 8px rgba(11,92,61,.14),-2px -2px 6px rgba(255,255,255,.50),inset 0 1px 0 rgba(255,255,255,.16)}
 html[data-theme=light] main section,html[data-theme=light] .card,html[data-theme=light] .graf>div,html[data-theme=light] .graf section,html[data-theme=light] .cal,html[data-theme=light] .tab,html[data-theme=light] .kb .col,html[data-theme=light] dialog,html[data-theme=light] form.login{background:linear-gradient(145deg,rgba(255,255,255,.45),rgba(255,255,255,.12) 45%,rgba(11,42,30,.04)),#edf4ef;border:1px solid rgba(14,122,82,.35);border-radius:27px;box-shadow:16px 16px 34px #b9cfbe,-16px -16px 34px #ffffff,inset 0 1px 0 rgba(255,255,255,.70)!important;color:#0b2a1e}
 html[data-theme=light] .num div{background:linear-gradient(145deg,rgba(255,255,255,.32),rgba(255,255,255,.05) 45%,rgba(0,0,0,.10)),linear-gradient(135deg,#19c37d,#0e9f66);border:1px solid rgba(255,255,255,.25);box-shadow:12px 12px 26px #b9cfbe,-12px -12px 26px #ffffff,inset 0 1px 0 rgba(255,255,255,.40)!important;color:#ffffff}html[data-theme=light] .num b{color:#ffffff}
-html[data-theme=light] .card{border-left:1px solid rgba(14,122,82,.35)}
+html[data-theme=light] .card{border-left:1px solid rgba(14,122,82,.35);border-radius:20px}
 html[data-theme=light] .card.vencido{background:#f7e3df}html[data-theme=light] .card.perto{background:#f7ecd9}
 html[data-theme=light] input,html[data-theme=light] select,html[data-theme=light] textarea{background:#dde9df;border:1px solid rgba(11,42,30,.14);box-shadow:inset 6px 6px 12px rgba(120,150,130,.55),inset -4px -4px 10px rgba(255,255,255,.75);color:#0b2a1e}
 html[data-theme=light] button{background:linear-gradient(145deg,rgba(255,255,255,.35),rgba(255,255,255,.08) 45%),#edf4ef;border:1px solid rgba(11,42,30,.10);box-shadow:3px 3px 8px rgba(11,92,61,.10),-3px -3px 8px rgba(255,255,255,.72),inset 0 1px 0 rgba(255,255,255,.55);color:#0b2a1e}
@@ -427,13 +427,13 @@ html[data-theme=light] .progresso .trilhoP i{background:linear-gradient(90deg,#1
 /* Colunas do kanban sempre definidas, mesmo vazias */
 .kb{align-items:stretch;padding-bottom:8px}
 .kb .col{min-height:440px;display:flex;flex-direction:column}
-.kb .col .vazio{color:var(--suave);font-size:13px;text-align:center;padding:22px 10px;border:2px dashed rgba(143,245,200,.28);border-radius:14px;margin:8px}
+.kb .col .vazio{color:var(--suave);font-size:13px;text-align:center;padding:22px 10px;border:2px dashed rgba(143,245,200,.28);border-radius:12px;margin:8px}
 html[data-theme=light] .kb .col .vazio{border-color:rgba(14,159,102,.35)}
 
 /* Kanban arrastável: segurar o card, inclinar, abrir espaço e encaixar */
 .card.movendo{opacity:1;box-shadow:0 22px 40px rgba(0,20,10,.55);cursor:grabbing;position:relative;z-index:60;isolation:isolate}
 .kb .col.alvo{outline:2px solid #19c37d;outline-offset:-2px}
-.fantasma-kb{border:2px dashed rgba(25,195,125,.65);border-radius:16px;margin:8px;background:rgba(25,195,125,.08)}
+.fantasma-kb{border:2px dashed rgba(25,195,125,.65);border-radius:12px;margin:8px;background:rgba(25,195,125,.08)}
 @media(prefers-reduced-motion:reduce){.card.movendo{transition:none}}
 
 /* Brilho suavizado e parte de baixo do kanban limpa */
