@@ -415,6 +415,14 @@ html[data-theme=light] main section,html[data-theme=light] .card,html[data-theme
 .acoes-suporte{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .acoes-suporte button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px}
 .acoes-suporte .finalizar{grid-column:1/-1}
+
+/* Navegação: distintivo, salto do ícone e foco sem menu disputando */
+nav button{position:relative}
+nav button .distintivo{position:absolute;top:6px;right:8px;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#b3261e;color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center}
+nav button.salta svg{animation:salto-icone .3s cubic-bezier(.2,.9,.25,1.4)}
+@keyframes salto-icone{0%{transform:translateY(0)}40%{transform:translateY(-4px) scale(1.12)}100%{transform:none}}
+body:has(dialog[open]) nav{opacity:.25;pointer-events:none}
+@media(prefers-reduced-motion:reduce){nav button.salta svg{animation:none}}
 </style>
 </head>
 <body>
@@ -429,8 +437,8 @@ html[data-theme=light] main section,html[data-theme=light] .card,html[data-theme
 <div id="app" hidden>
 <nav>
 <button class="principal" data-amb="suporte" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg> <span>Suporte</span></button>
-<button data-amb="refat"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg> <span>Refaturamento</span></button>
-<button class="principal" data-amb="pend"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg> <span>Pendentes</span></button>
+<button data-amb="refat"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg> <span>Refaturamento</span><span class="distintivo" id="distRefat" hidden></span></button>
+<button class="principal" data-amb="pend"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg> <span>Pendentes</span><span class="distintivo" id="distPend" hidden></span></button>
 <button class="principal" data-amb="tarefas"><svg viewBox="0 0 24 24"><path d="M4 6l2 2 3-4M4 16l2 2 3-4M12 7h8M12 17h8"/></svg> <span>Tarefas</span></button>
 
 <button data-amb="blitz"><svg viewBox="0 0 24 24"><path d="M4 6h16v15H4zM4 11h16M8 3v5M16 3v5"/></svg> <span>Agenda da Blitz</span></button>
@@ -651,6 +659,9 @@ function desenhar(){
   else if(!recMudou){ recRasc=reclamacoes().map(x=>({...x})); linhasRecl(); }
   cadastrados();
   const todos=dados.suportes;
+  const porDist=(id,n)=>{ const d=$(id); if(d){ d.hidden=!n; d.textContent=n>99?'99+':n; } };
+  porDist('#distPend',todos.filter(x=>(x.setor||x.etapaPend||x.status==='Pendente')&&x.status!=='Concluído').length);
+  porDist('#distRefat',todos.filter(x=>x.refStatus&&x.refStatus!=='Concluídos').length);
   quadro('#kanban',colunasDe('suporte'),todos,'status',comStatus,'concluido');
   tabela('#lista',['Protocolo','Data','Canal','Atendente','Loja','Motivo','Status'],todos,(s,l)=>{
     l.onclick=()=>abrir(s);
@@ -1412,13 +1423,20 @@ function aplicarPermissoes(){
   });
   if(!admin) linhasRecl();
 }
+const rolagemAmb={}; let ambAtual='suporte';
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
   // Mesmo com estado residual/DOM alterado, não-admin não abre tela administrativa.
   if(AMBIENTES_ADMIN.includes(b.dataset.amb) && sessao?.perfil!=='admin'){
     aplicarPermissoes();
     b=document.querySelector('[data-amb=suporte]');
   }
+  const reduzido=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(b.dataset.amb===ambAtual){ scrollTo({top:0,behavior:reduzido?'auto':'smooth'}); return; }
+  rolagemAmb[ambAtual]=scrollY; ambAtual=b.dataset.amb;
+  if(navigator.vibrate) navigator.vibrate(10);
+  b.classList.remove('salta'); void b.offsetWidth; b.classList.add('salta');
   document.querySelectorAll('nav button').forEach(o=>{ o.setAttribute('aria-pressed',o===b); $('#'+o.dataset.amb).hidden=o!==b; });
+  requestAnimationFrame(()=>scrollTo({top:rolagemAmb[ambAtual]||0,behavior:'auto'}));
 });
 $('#login').onsubmit=async e=>{
   e.preventDefault();
