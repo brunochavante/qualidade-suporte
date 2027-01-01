@@ -89,6 +89,37 @@ dialog::backdrop{background:#002a1dbb}
 .cal button{display:block;border:0;padding:2px 6px;font-size:12px}
 .cal .hoje>button:first-child{background:var(--verde);color:#fff;border-radius:50%;min-width:26px;height:26px}
 .cal .sel{box-shadow:inset 0 0 0 2px var(--verde)}
+
+.caldemo{margin-bottom:16px}
+.caltopo{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.calseg{display:flex;background:#08130c;border-radius:999px;padding:5px;box-shadow:inset 6px 6px 12px #020604,inset -6px -6px 12px #1c3826;width:230px;max-width:100%}
+.calseg button{flex:1;border:0;background:transparent;box-shadow:none;padding:10px;border-radius:999px;color:var(--suave);font-weight:600;cursor:pointer}
+.calseg button.on{background:#12261b;color:#eafff3;box-shadow:6px 6px 14px #020604,-6px -6px 14px #1c3826}
+.calnav{display:flex;gap:10px}
+.calnav button{width:44px;height:44px;border-radius:50%;border:0;background:#0c1a11;color:var(--texto);font-size:20px;box-shadow:8px 8px 18px #020604,-8px -8px 18px #1c3826;cursor:pointer}
+.calnum{font-size:64px;line-height:1.05;margin:14px 0 2px;font-weight:650;letter-spacing:-2px}
+.caldata{color:var(--suave);margin:0 0 16px}
+.caltrilha{display:grid;grid-template-columns:repeat(7,1fr);background:#08130c;border-radius:26px;padding:14px 8px;box-shadow:inset 7px 7px 14px #020604,inset -7px -7px 14px #1c3826;text-align:center;gap:2px}
+.caldia{border:0;background:transparent;box-shadow:none;padding:9px 0;border-radius:999px;color:var(--texto);cursor:pointer;font-size:15px;min-height:64px}
+.caldia small{display:block;color:var(--suave);font-size:11px;margin-bottom:3px}
+.caldia i{display:block;width:5px;height:5px;border-radius:50%;background:#19c37d;margin:4px auto 0}
+.caldia i.vazio{background:transparent}
+.caldia.fds{color:#ff9d94}
+.caldia.fora{opacity:.4}
+.caldia.on{background:#12261b;color:#8ff5c8;font-weight:800;box-shadow:7px 7px 16px #020604,-7px -7px 16px #1c3826}
+.caldia.on small{color:#8ff5c8}
+.calevento{display:flex;gap:12px;margin-top:16px;align-items:center}
+.calev{flex:1;background:#08130c;border-radius:999px;padding:15px 20px;box-shadow:inset 6px 6px 12px #020604,inset -6px -6px 12px #1c3826;border-left:4px solid #19c37d;font-size:14px}
+.calmais{width:52px;height:52px;flex:none;border-radius:50%;border:0;background:#12261b;color:#8ff5c8;font-size:26px;box-shadow:8px 8px 18px #020604,-8px -8px 18px #1c3826;cursor:pointer}
+html[data-theme=light] .calseg,html[data-theme=light] .caltrilha,html[data-theme=light] .calev{background:#e0ece2;box-shadow:inset 7px 7px 14px #b9cfbe,inset -7px -7px 14px #ffffff}
+html[data-theme=light] .calseg button{color:#4c6a5c}
+html[data-theme=light] .calseg button.on{background:#f4faf6;color:#0b2a1e;box-shadow:6px 6px 14px #b9cfbe,-6px -6px 14px #ffffff}
+html[data-theme=light] .calnav button{background:#edf4ef;color:#0b2a1e;box-shadow:8px 8px 18px #b9cfbe,-8px -8px 18px #ffffff}
+html[data-theme=light] .caldia{color:#23463a}
+html[data-theme=light] .caldia.fds{color:#c0392b}
+html[data-theme=light] .caldia.on{background:#f6fbf7;color:#0e7a52;box-shadow:7px 7px 16px #b9cfbe,-7px -7px 16px #ffffff}
+html[data-theme=light] .caldia.on small{color:#0e7a52}
+html[data-theme=light] .calmais{background:#f4faf6;color:#0e7a52;box-shadow:8px 8px 18px #b9cfbe,-8px -8px 18px #ffffff}
 .cal .ev{width:100%;margin-top:3px;background:#dff3e8;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #folha{display:none}
 @media print{@page{size:A4 landscape;margin:8mm}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}body.imprimir>*{display:none!important}body.imprimir>#folha{display:block!important}}
@@ -480,8 +511,13 @@ html[data-theme=light] button.p,html[data-theme=light] button.p:disabled,html[da
 <section id="blitz" hidden>
 <h1>Agenda da Blitz</h1>
 <form id="fBlitz" class="barra filtros"><label>Data<input name="data" type="date" required></label><label>Horário<input name="hora" type="time" required></label><label>Loja<input name="loja" list="dlLojas" required></label><label>Checklist (um item por linha)<textarea name="checklist" required></textarea></label><button class="p">Agendar blitz</button></form><datalist id="dlLojas"></datalist>
-<div class="mes"><button type="button" data-mes="-1" aria-label="Mês anterior">&lsaquo;</button><input id="mesBlitz" type="month" aria-label="Mês"><button type="button" data-mes="1" aria-label="Próximo mês">&rsaquo;</button></div>
-<div id="calendario" class="cal"></div><div id="agenda"></div>
+<div class="caldemo">
+<div class="caltopo"><div class="calseg" role="tablist" aria-label="Ver semana ou mês"><button type="button" data-modo="semana">Semana</button><button type="button" data-modo="mes">Mês</button></div>
+<div class="calnav"><button type="button" data-mes="-1" aria-label="Anterior">&lsaquo;</button><button type="button" data-mes="1" aria-label="Próximo">&rsaquo;</button></div></div>
+<div class="calnum" id="calNum">–</div><p class="caldata" id="calData"></p>
+<div id="calendario" class="caltrilha"></div>
+<div class="calevento"><div class="calev" id="calEv"></div><button type="button" class="calmais" id="calMais" aria-label="Agendar blitz neste dia">+</button></div>
+</div><div id="agenda"></div>
 </section>
 <section id="dash" hidden>
 <h1>Dashboard</h1>
@@ -846,7 +882,7 @@ function montar(status){
 const COLUNAS=[['what','What (o que será feito?)','#6CC8D3'],['why','Why (por que será feito?)','#29B2E5'],['where','Where (onde será feito?)','#145382'],['when','When (quando?)','#85183F'],['who','Who (por quem será feito?)','#E54755'],['how','How (como será feito?)','#F29033'],['howmuch','How much (quanto vai custar?)','#FCCA5C']];
 const fT=$('#fTarefa'), mesAtual=new Date().toLocaleDateString('sv').slice(0,7);
 let tarefaAtual;
-$('#mes').value=$('#mesBlitz').value=mesAtual;
+$('#mes').value=mesAtual;
 
 // Checklist do How: [{texto, feito}] em JSON na coluna checklist da tarefa.
 const itensChecklist = t => {
@@ -1036,9 +1072,10 @@ async function excel(){
   a.click(); URL.revokeObjectURL(a.href);
 }
 
+let diaBlitz='',modoBlitz='semana';
 function agenda(){
   $('#dlLojas').replaceChildren(...[...new Set(dados.atendentes.map(a=>a.loja))].map(l=>new Option('',l)));
-  const mes=$('#mesBlitz').value||mesAtual;
+  if(!diaBlitz)diaBlitz=new Date().toLocaleDateString('sv'); const mes=diaBlitz.slice(0,7);
   const ativas=dados.blitz.filter(b=>!b.cancelada).sort((a,b)=>(a.data+a.hora).localeCompare(b.data+b.hora));
   calendario(mes,ativas);
   const itens=ativas.filter(b=>diaBlitz?b.data===diaBlitz:b.data.startsWith(mes));
@@ -1063,28 +1100,41 @@ function agenda(){
   }));
 }
 
-let diaBlitz='';
 function calendario(mes,ativas){
-  const [ano,m]=mes.split('-').map(Number), inicio=(new Date(ano,m-1,1).getDay()+6)%7;
-  const casas=Math.ceil((inicio+new Date(ano,m,0).getDate())/7)*7, hojeISO=new Date().toLocaleDateString('sv');
+  const sel=new Date(diaBlitz+'T12:00');
+  document.querySelectorAll('[data-modo]').forEach(b=>{b.classList.toggle('on',b.dataset.modo===modoBlitz);b.setAttribute('aria-selected',b.dataset.modo===modoBlitz);});
+  $('#calNum').textContent=sel.getDate();
+  const semana=sel.toLocaleDateString('pt-BR',{weekday:'long'});
+  const mesAno=sel.toLocaleDateString('pt-BR',{month:'long',year:'numeric'});
+  $('#calData').textContent=semana.charAt(0).toUpperCase()+semana.slice(1)+' · '+mesAno;
   const escolher=data=>{ diaBlitz=data; $('#fBlitz').data.value=data; agenda(); };
-  $('#calendario').replaceChildren(...['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'].map(d=>el('b',d)),...Array.from({length:casas},(_,i)=>{
-    const d=new Date(ano,m-1,1-inicio+i), data=d.toLocaleDateString('sv'), casa=el('div'), numero=el('button',d.getDate());
-    casa.className=[i%7>4&&'fds',!data.startsWith(mes)&&'fora',data===hojeISO&&'hoje',data===diaBlitz&&'sel'].filter(Boolean).join(' ');
-    numero.type='button'; numero.setAttribute('aria-label',dataBR(data));
-    numero.onclick=()=>escolher(data===diaBlitz?'':data);
-    casa.append(numero,...ativas.filter(b=>b.data===data).map(b=>{
-      const ev=el('button',`${b.hora} ${b.loja}`); ev.type='button'; ev.className='ev'; ev.title=ev.textContent;
-      ev.onclick=()=>escolher(data);
-      return ev;
-    }));
-    return casa;
-  }));
+  const dia=(d,fora)=>{
+    const data=d.toLocaleDateString('sv'), b=el('button'), tem=ativas.some(x=>x.data===data);
+    b.type='button'; b.className=['caldia',(d.getDay()===0||d.getDay()===6)&&'fds',fora&&'fora',data===diaBlitz&&'on'].filter(Boolean).join(' ');
+    b.setAttribute('aria-label',dataBR(data)+(tem?', com blitz agendada':''));
+    b.append(el('small','DSTQQSS'[d.getDay()]),document.createTextNode(d.getDate()));
+    const ponto=el('i'); if(!tem)ponto.className='vazio'; b.append(ponto);
+    b.onclick=()=>escolher(data); return b;
+  };
+  let dias=[];
+  if(modoBlitz==='semana'){
+    const seg=new Date(sel); seg.setDate(sel.getDate()-((sel.getDay()+6)%7));
+    dias=Array.from({length:7},(_,i)=>{const d=new Date(seg);d.setDate(seg.getDate()+i);return dia(d,false);});
+  }else{
+    const [ano,m]=mes.split('-').map(Number), inicio=(new Date(ano,m-1,1).getDay()+6)%7;
+    const casas=Math.ceil((inicio+new Date(ano,m,0).getDate())/7)*7;
+    dias=Array.from({length:casas},(_,i)=>{const d=new Date(ano,m-1,1-inicio+i);return dia(d,!d.toLocaleDateString('sv').startsWith(mes));});
+  }
+  $('#calendario').replaceChildren(...dias);
+  const doDia=ativas.filter(b=>b.data===diaBlitz);
+  $('#calEv').textContent=doDia.length?doDia.map(b=>`${b.hora} · Blitz ${b.loja} (${b.checklist.split('\n').length} itens)`).join('  |  '):'Nenhuma blitz neste dia';
+  $('#calMais').onclick=()=>{ $('#fBlitz').data.value=diaBlitz; $('#fBlitz').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}); $('#fBlitz').hora.focus({preventScroll:true}); };
 }
+document.querySelectorAll('[data-modo]').forEach(b=>b.onclick=()=>{ modoBlitz=b.dataset.modo; agenda(); });
 document.querySelectorAll('[data-mes]').forEach(b=>b.onclick=()=>{
-  const [ano,m]=($('#mesBlitz').value||mesAtual).split('-').map(Number);
-  $('#mesBlitz').value=new Date(ano,m-1+Number(b.dataset.mes),1).toLocaleDateString('sv').slice(0,7);
-  diaBlitz=''; agenda();
+  const d=new Date(diaBlitz+'T12:00');
+  if(modoBlitz==='semana')d.setDate(d.getDate()+7*Number(b.dataset.mes)); else d.setMonth(d.getMonth()+Number(b.dataset.mes));
+  diaBlitz=d.toLocaleDateString('sv'); $('#fBlitz').data.value=diaBlitz; agenda();
 });
 
 $('#fBlitz').onsubmit=async e=>{
@@ -1095,7 +1145,6 @@ $('#fBlitz').onsubmit=async e=>{
 document.querySelectorAll('[data-nova]').forEach(b=>b.onclick=()=>abrirTarefa());
 $('#fecharT').onclick=()=>$('#telaT').close();
 ['#titulo','#mes','#area'].forEach(s=>$(s).onchange=tarefas);
-$('#mesBlitz').onchange=()=>{ diaBlitz=''; agenda(); };
 $('#xlsx').onclick=excel;
 function imprimir(no){
   $('#folha').replaceChildren(no.cloneNode(true));
