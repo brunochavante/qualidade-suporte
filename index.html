@@ -296,6 +296,14 @@ label.flutua>span{position:absolute;top:-9px;left:14px;padding:0 6px;font-size:1
 html[data-theme=light] label.flutua>span{background:#f4fbf6}
 label.flutua input{width:100%;border:2px solid #0e9f66;border-radius:10px;padding:16px 14px;background:transparent}
 label.flutua:focus-within>span{color:#0e9f66}
+
+/* Correção do campo de senha no login */
+label.flutua .campo-senha{display:block;width:100%}
+label.flutua .mostrar-senha{display:flex;align-items:center;gap:8px;margin-top:8px;position:static;background:none}
+label.flutua .mostrar-senha input{width:18px;height:18px;padding:0;border:0}
+html[data-theme=light] label.flutua>span{background:#f8fcf9}
+html:not([data-theme=light]) label.flutua>span{background:#0a2a1e;color:#7fe3b0}
+form.lg .btn,form .btn{position:relative;z-index:1}
 </style>
 </head>
 <body>
