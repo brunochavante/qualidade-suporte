@@ -36,7 +36,7 @@ tr.feito{background:#e6e6e6}
 th{background:var(--verde);color:#fff}th,td{text-align:left;padding:8px;border-bottom:1px solid #dde5e1}
 dialog{width:min(560px,94vw);border:0;border-top:6px solid var(--verde);padding:18px}
 form.login{max-width:340px;margin:8vh auto;background:#fff;padding:24px}
-#aviso{position:fixed;bottom:18px;right:18px;max-width:min(420px,calc(100vw - 36px));background:rgba(0,63,42,.94);color:#fff;padding:12px 16px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.28);z-index:99;font-weight:600}
+#aviso{position:fixed;bottom:18px;right:18px;max-width:min(420px,calc(100vw - 36px));background:rgba(0,63,42,.94);color:#fff;padding:12px 16px;border-radius:14px;box-shadow:0 2px 4px rgba(0,0,0,.14),0 10px 30px rgba(2,24,15,.26),0 24px 52px rgba(2,24,15,.18);z-index:99;font-weight:600}
 #carregando{position:fixed;bottom:18px;right:18px;z-index:98;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--escuro);padding:10px 16px 10px 12px;border:1px solid #d8e4dd;border-radius:999px;box-shadow:0 10px 30px rgba(0,63,42,.18);font-weight:700;font-size:14px}
 #carregando[hidden]{display:none}
 #carregando .anel{width:18px;height:18px;flex:none;border-radius:50%;border:3px solid #cfe6d8;border-top-color:var(--verde);animation:girar .7s linear infinite}
@@ -59,7 +59,7 @@ form.login{max-width:340px;margin:8vh auto;background:#fff;padding:24px}
 #cadastrados summary{cursor:pointer;padding:8px;background:var(--escuro);color:#fff;margin-top:6px}
 #cadastrados td input{min-width:140px;margin:0}
 /* Padrão visual corporativo */
-header{min-height:56px;box-shadow:0 1px 4px #0003}
+header{min-height:56px;box-shadow:0 1px 3px rgba(4,40,26,.18)}
 #sair{border-radius:20px;padding:4px 16px;margin-left:8px}
 nav{position:sticky;top:0;align-self:flex-start;height:100vh;overflow-y:auto;width:220px;flex:none;background:var(--escuro);border:0;padding:12px 8px}
 nav button{background:none;border:0;color:#d5e8df;padding:10px 12px}
@@ -75,7 +75,7 @@ button:hover{filter:brightness(.96)}
 .card{border:1px solid #d6e0da;border-left:4px solid var(--verde);border-radius:10px}
 .num div{border-radius:10px}
 .tab{border-radius:10px}
-dialog{border-radius:14px;width:min(680px,94vw);box-shadow:0 12px 40px #0005}
+dialog{border-radius:14px;width:min(680px,94vw);box-shadow:0 2px 5px rgba(0,0,0,.16),0 12px 40px rgba(2,24,15,.30),0 30px 64px rgba(2,24,15,.20)}
 dialog::backdrop{background:#002a1dbb}
 #etapas{display:flex;gap:2px;overflow-x:auto;margin-bottom:14px}
 #etapas span{flex:1 0 auto;padding:8px 18px;font-size:13px;background:#e3eae6;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%)}
@@ -127,7 +127,7 @@ nav button[aria-pressed=true]{color:#fff}
 input,select,textarea{background:rgba(255,255,255,.05);color:var(--texto);border:1px solid var(--borda);border-radius:12px;color-scheme:dark}
 input::placeholder,textarea::placeholder{color:#6f8a7c}
 select option{background:#06231a;color:var(--texto)}
-.card{background:var(--vidro);border:1px solid var(--borda);border-left:3px solid var(--verde);border-radius:16px;color:var(--texto);box-shadow:0 12px 28px rgba(0,0,0,.35)}
+.card{background:var(--vidro);border:1px solid var(--borda);border-left:3px solid var(--verde);border-radius:16px;color:var(--texto);box-shadow:0 2px 4px rgba(0,0,0,.18),0 12px 28px rgba(2,24,15,.32),0 28px 56px rgba(2,24,15,.22)}
 .card.vencido{background:rgba(179,38,30,.16)} .card.perto{background:rgba(199,119,0,.16)}
 .kb .col{background:rgba(255,255,255,.025);border:1px solid var(--borda);border-radius:18px;padding:6px}
 .col h2{border-radius:12px}
@@ -136,14 +136,14 @@ th{background:rgba(25,195,125,.18);color:var(--menta)}
 th,td{border-bottom:1px solid rgba(143,245,200,.1)}
 tr.feito{background:rgba(255,255,255,.04);color:var(--suave)}
 .tab{background:var(--vidro);border:1px solid var(--borda);border-radius:18px;padding:6px}
-.num div{background:var(--vidro);border:1px solid var(--borda);border-radius:18px;color:var(--suave);box-shadow:0 12px 28px rgba(0,0,0,.35)}
+.num div{background:var(--vidro);border:1px solid var(--borda);border-radius:18px;color:var(--suave);box-shadow:0 2px 4px rgba(0,0,0,.18),0 12px 28px rgba(2,24,15,.32),0 28px 56px rgba(2,24,15,.22)}
 .num b{color:#fff;font-weight:600}
 .graf>div,.graf section{background:var(--vidro);border:1px solid var(--borda);border-radius:18px;padding:14px}
 .gl b{background:linear-gradient(90deg,#0e9f66,var(--menta));border-radius:999px}
 .trilho{background:rgba(255,255,255,.08);border-radius:999px}.trilho i{border-radius:999px;background:linear-gradient(90deg,#0e9f66,var(--menta))}
 dialog{background:#07231a;color:var(--texto);border:1px solid var(--borda);border-top:1px solid var(--borda);border-radius:20px}
 dialog::backdrop{background:rgba(2,10,6,.72);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
-form.login{background:var(--vidro);border:1px solid var(--borda);border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.5);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+form.login{background:var(--vidro);border:1px solid var(--borda);border-radius:20px;box-shadow:0 4px 8px rgba(0,0,0,.22),0 24px 60px rgba(2,24,15,.45),0 48px 96px rgba(2,24,15,.30);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 .cal{background:var(--vidro);border:1px solid var(--borda);border-radius:18px}
 .cal>div{border-color:rgba(143,245,200,.1)} .cal>b{color:var(--suave)} .cal .fds{background:rgba(255,255,255,.03)}
 #etapas span{background:rgba(255,255,255,.07);color:var(--suave)}
@@ -173,7 +173,7 @@ html[data-theme=light] button.p,html[data-theme=light] .btn,html[data-theme=ligh
 html[data-theme=light] input,html[data-theme=light] select,html[data-theme=light] textarea{background:rgba(255,255,255,.8);color:#0b2a1e;border-color:rgba(14,159,102,.28);color-scheme:light}
 html[data-theme=light] select option{background:#fff;color:#0b2a1e}
 html[data-theme=light] h1,html[data-theme=light] h2,html[data-theme=light] h3{color:#0b2a1e}
-#temaBtn{position:fixed;left:14px;bottom:14px;z-index:120;border-radius:999px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer;background:rgba(7,35,26,.88);color:#eafff3;border:1px solid rgba(143,245,200,.35);box-shadow:0 10px 26px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+#temaBtn{position:fixed;left:14px;bottom:14px;z-index:120;border-radius:999px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer;background:rgba(7,35,26,.88);color:#eafff3;border:1px solid rgba(143,245,200,.35);box-shadow:0 2px 4px rgba(0,0,0,.16),0 10px 26px rgba(2,24,15,.30),0 24px 48px rgba(2,24,15,.20);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 html[data-theme=light] #temaBtn{background:rgba(255,255,255,.85);color:#0b2a1e;border-color:rgba(14,159,102,.35)}
 @media print{#temaBtn{display:none!important}}
 
@@ -189,7 +189,7 @@ html[data-theme=light] #cadastrados summary,html[data-theme=light] #cadastrados 
 .linhaC input[type=color]::-webkit-color-swatch-wrapper{padding:0}
 .linhaC input[type=color]::-webkit-color-swatch{border:0;border-radius:50%}
 .linhaC input[type=color]::-moz-color-swatch{border:0;border-radius:50%}
-main section{background:var(--vidro);border:1px solid var(--borda);border-radius:20px;padding:18px;margin-bottom:16px;box-shadow:0 12px 28px rgba(0,0,0,.18)}
+main section{background:var(--vidro);border:1px solid var(--borda);border-radius:20px;padding:18px;margin-bottom:16px;box-shadow:0 1px 3px rgba(4,40,26,.08),0 12px 28px rgba(4,40,26,.14),0 26px 52px rgba(4,40,26,.10)}
 html[data-theme=light] main section{background:rgba(255,255,255,.5);box-shadow:0 12px 28px rgba(11,92,61,.12)}
 @media(max-width:640px){
   main{padding:14px 12px 84px}
@@ -258,8 +258,8 @@ button.segurar.segurando::before{transform:scaleX(1);transition:transform 1.2s l
 
 /* Sombra suave profissional + tabela sem quebrar palavra por letra */
 *{box-shadow:none!important}
-main section,.card,.k,form.lg,dialog{box-shadow:0 6px 18px rgba(4,40,26,.08)!important}
-#temaBtn{box-shadow:0 4px 14px rgba(4,40,26,.12)!important}
+main section,.card,.k,form.lg,dialog{box-shadow:0 1px 2px rgba(4,40,26,.05),0 6px 18px rgba(4,40,26,.08),0 18px 36px rgba(4,40,26,.06)!important}
+#temaBtn{box-shadow:0 1px 2px rgba(4,40,26,.06),0 4px 14px rgba(4,40,26,.12),0 14px 28px rgba(4,40,26,.08)!important}
 th,td{overflow-wrap:normal;word-break:normal;white-space:nowrap}
 td a{overflow-wrap:anywhere;word-break:break-word}
 table{min-width:640px}
