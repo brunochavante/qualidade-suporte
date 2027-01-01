@@ -32,7 +32,7 @@ tr.feito{background:#e6e6e6}
 .gl{display:grid;grid-template-columns:minmax(110px,220px) 1fr;gap:8px;margin-bottom:6px;font-size:13px}
 .trilho{position:relative;background:#e3eae6}.trilho i{position:absolute;top:2px;bottom:2px;background:var(--verde);min-width:4px}
 .trilho i.atraso{background:#b3261e}
-.tab{overflow-x:auto;-webkit-mask-image:linear-gradient(90deg,transparent,#000 20px,#000 calc(100% - 20px),transparent);mask-image:linear-gradient(90deg,transparent,#000 20px,#000 calc(100% - 20px),transparent)}table{width:100%;border-collapse:collapse;background:#fff}
+.tab{overflow-x:auto}table{width:100%;border-collapse:collapse;background:#fff}
 th{background:var(--verde);color:#fff}th,td{text-align:left;padding:8px;border-bottom:1px solid #dde5e1}
 dialog{width:min(560px,94vw);border:0;border-top:6px solid var(--verde);padding:18px}
 form.login{max-width:340px;margin:8vh auto;background:#fff;padding:24px}
@@ -384,14 +384,14 @@ html[data-theme=light] #temaBtn .bolinha{left:33px;background:linear-gradient(14
 
 /* ===== Neumorfismo (aprovado por Bruno na Monitoria, 01/01/2027): relevo esculpido, menu e chave de tema preservados ===== */
 body{background:#081c12}
-header{background:#081c12;-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom:0;box-shadow:16px 16px 34px #030d07,-16px -16px 34px #1d4a36,inset 0 1px 0 rgba(255,255,255,.32)}
-nav{background:#081c12;-webkit-backdrop-filter:none;backdrop-filter:none;border-right:0;box-shadow:16px 16px 34px #030d07,-16px -16px 34px #1d4a36,inset 0 1px 0 rgba(255,255,255,.32)}
+header{background:#081c12;-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.32);isolation:isolate}
+nav{background:#081c12;-webkit-backdrop-filter:none;backdrop-filter:none;border-right:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.32);z-index:0;isolation:isolate}
 nav button{background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.01) 45%),#1d4a36;border:1px solid rgba(255,255,255,.14);box-shadow:9px 9px 18px #030d07,-9px -9px 18px #265c44,inset 0 1px 0 rgba(255,255,255,.16)}
 nav button:hover{background:#1d4634;color:#fff}
 nav button[aria-pressed=true]{background:linear-gradient(135deg,#19c37d,#0e9f66);background:linear-gradient(135deg in oklch,#19c37d,#0e9f66);color:#04120c;box-shadow:0 0 16px rgba(25,195,125,.50),6px 6px 14px #030805}
-main section,.card,.graf>div,.graf section,.cal,.tab,.kb .col,dialog,form.login{background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.03) 45%,rgba(0,0,0,.10)),#143527;border:1px solid rgba(255,255,255,.20);border-radius:27px;box-shadow:16px 16px 34px #030d07,-16px -16px 34px #1d4a36,inset 0 1px 0 rgba(255,255,255,.32)!important;-webkit-backdrop-filter:none;backdrop-filter:none}
-.num div{background:linear-gradient(145deg,rgba(255,255,255,.32),rgba(255,255,255,.05) 45%,rgba(0,0,0,.10)),linear-gradient(135deg,#19c37d,#0e9f66);border:1px solid rgba(255,255,255,.25);border-radius:22px;box-shadow:12px 12px 26px #030d07,-12px -12px 26px #1d4a36,inset 0 1px 0 rgba(255,255,255,.40)!important;color:#ffffff;text-align:center}.num b{color:#ffffff}
-.card{border-left:3px solid transparent}
+main section,.card,.graf>div,.graf section,.cal,.tab,.kb .col,form.login{position:relative;z-index:1;isolation:isolate;background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.03) 45%,rgba(0,0,0,.10)),#143527;border:1px solid rgba(255,255,255,.20);border-radius:27px;box-shadow:16px 16px 34px #030d07,-16px -16px 34px #1d4a36,inset 0 1px 0 rgba(255,255,255,.32)!important;-webkit-backdrop-filter:none;backdrop-filter:none}dialog{isolation:isolate;background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.03) 45%,rgba(0,0,0,.10)),#143527;border:1px solid rgba(255,255,255,.20);border-radius:27px;box-shadow:16px 16px 34px #030d07,-16px -16px 34px #1d4a36,inset 0 1px 0 rgba(255,255,255,.32)!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+.num div{position:relative;z-index:1;isolation:isolate;background:linear-gradient(145deg,rgba(255,255,255,.32),rgba(255,255,255,.05) 45%,rgba(0,0,0,.10)),linear-gradient(135deg,#19c37d,#0e9f66);border:1px solid rgba(255,255,255,.25);border-radius:22px;box-shadow:12px 12px 26px #030d07,-12px -12px 26px #1d4a36,inset 0 1px 0 rgba(255,255,255,.40)!important;color:#ffffff;text-align:center}.num b{color:#ffffff}
+.card{border-left:1px solid rgba(255,255,255,.20)}
 .card.vencido{background:#2a1712}.card.perto{background:#2a2110}
 input,select,textarea{background:#0a2115;border:1px solid rgba(0,0,0,.35);box-shadow:inset 6px 6px 12px rgba(0,0,0,.55),inset -4px -4px 10px rgba(143,245,200,.10)}
 button{background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.01) 45%),#1d4a36;border:1px solid rgba(255,255,255,.14);box-shadow:9px 9px 18px #030d07,-9px -9px 18px #265c44,inset 0 1px 0 rgba(255,255,255,.16)}
@@ -403,13 +403,13 @@ button:active{box-shadow:inset 4px 4px 9px rgba(3,8,5,.55),inset -4px -4px 9px r
 label.flutua>span::before{display:none}
 html:not([data-theme=light]) label.flutua>span{background:linear-gradient(180deg,#143527 50%,#0a2115 50%)!important}
 html[data-theme=light] body{background:#e6f0e9}
-html[data-theme=light] header{background:#e6f0e9;box-shadow:16px 16px 34px #b9cfbe,-16px -16px 34px #ffffff}
-html[data-theme=light] nav{background:#e6f0e9;box-shadow:16px 16px 34px #b9cfbe,-16px -16px 34px #ffffff}
+html[data-theme=light] header{background:#e6f0e9;box-shadow:inset 0 1px 0 rgba(255,255,255,.70)}
+html[data-theme=light] nav{background:#e6f0e9;box-shadow:inset 0 1px 0 rgba(255,255,255,.70)}
 html[data-theme=light] nav button{background:linear-gradient(145deg,rgba(255,255,255,.35),rgba(255,255,255,.08) 45%),#edf4ef;border:1px solid rgba(11,42,30,.10);box-shadow:3px 3px 8px rgba(11,92,61,.10),-3px -3px 8px rgba(255,255,255,.72),inset 0 1px 0 rgba(255,255,255,.55);color:#23463a}
 html[data-theme=light] nav button[aria-pressed=true]{background:linear-gradient(135deg,#19c37d,#0e9f66);background:linear-gradient(135deg in oklch,#19c37d,#0e9f66);color:#fff;box-shadow:2px 3px 8px rgba(11,92,61,.14),-2px -2px 6px rgba(255,255,255,.50),inset 0 1px 0 rgba(255,255,255,.16)}
-html[data-theme=light] main section,html[data-theme=light] .card,html[data-theme=light] .graf>div,html[data-theme=light] .graf section,html[data-theme=light] .cal,html[data-theme=light] .tab,html[data-theme=light] .kb .col,html[data-theme=light] dialog,html[data-theme=light] form.login{background:linear-gradient(145deg,rgba(255,255,255,.45),rgba(255,255,255,.12) 45%,rgba(11,42,30,.04)),#edf4ef;border:1px solid rgba(255,255,255,.65);border-radius:27px;box-shadow:16px 16px 34px #b9cfbe,-16px -16px 34px #ffffff,inset 0 1px 0 rgba(255,255,255,.70)!important;color:#0b2a1e}
+html[data-theme=light] main section,html[data-theme=light] .card,html[data-theme=light] .graf>div,html[data-theme=light] .graf section,html[data-theme=light] .cal,html[data-theme=light] .tab,html[data-theme=light] .kb .col,html[data-theme=light] dialog,html[data-theme=light] form.login{background:linear-gradient(145deg,rgba(255,255,255,.45),rgba(255,255,255,.12) 45%,rgba(11,42,30,.04)),#edf4ef;border:1px solid rgba(14,122,82,.35);border-radius:27px;box-shadow:16px 16px 34px #b9cfbe,-16px -16px 34px #ffffff,inset 0 1px 0 rgba(255,255,255,.70)!important;color:#0b2a1e}
 html[data-theme=light] .num div{background:linear-gradient(145deg,rgba(255,255,255,.32),rgba(255,255,255,.05) 45%,rgba(0,0,0,.10)),linear-gradient(135deg,#19c37d,#0e9f66);border:1px solid rgba(255,255,255,.25);box-shadow:12px 12px 26px #b9cfbe,-12px -12px 26px #ffffff,inset 0 1px 0 rgba(255,255,255,.40)!important;color:#ffffff}html[data-theme=light] .num b{color:#ffffff}
-html[data-theme=light] .card{border-left:3px solid transparent}
+html[data-theme=light] .card{border-left:1px solid rgba(14,122,82,.35)}
 html[data-theme=light] .card.vencido{background:#f7e3df}html[data-theme=light] .card.perto{background:#f7ecd9}
 html[data-theme=light] input,html[data-theme=light] select,html[data-theme=light] textarea{background:#dde9df;border:1px solid rgba(11,42,30,.14);box-shadow:inset 6px 6px 12px rgba(120,150,130,.55),inset -4px -4px 10px rgba(255,255,255,.75);color:#0b2a1e}
 html[data-theme=light] button{background:linear-gradient(145deg,rgba(255,255,255,.35),rgba(255,255,255,.08) 45%),#edf4ef;border:1px solid rgba(11,42,30,.10);box-shadow:3px 3px 8px rgba(11,92,61,.10),-3px -3px 8px rgba(255,255,255,.72),inset 0 1px 0 rgba(255,255,255,.55);color:#0b2a1e}
@@ -431,7 +431,7 @@ html[data-theme=light] .progresso .trilhoP i{background:linear-gradient(90deg,#1
 html[data-theme=light] .kb .col .vazio{border-color:rgba(14,159,102,.35)}
 
 /* Kanban arrastável: segurar o card, inclinar, abrir espaço e encaixar */
-.card.movendo{opacity:1;box-shadow:0 22px 40px rgba(0,20,10,.55);cursor:grabbing;z-index:60}
+.card.movendo{opacity:1;box-shadow:0 22px 40px rgba(0,20,10,.55);cursor:grabbing;position:relative;z-index:60;isolation:isolate}
 .kb .col.alvo{outline:2px solid #19c37d;outline-offset:-2px}
 .fantasma-kb{border:2px dashed rgba(25,195,125,.65);border-radius:16px;margin:8px;background:rgba(25,195,125,.08)}
 @media(prefers-reduced-motion:reduce){.card.movendo{transition:none}}
@@ -440,7 +440,7 @@ html[data-theme=light] .kb .col .vazio{border-color:rgba(14,159,102,.35)}
 main section,.card,.graf>div,.graf section,.cal,.tab,.kb .col,dialog,form.login{box-shadow:16px 16px 34px #030d07,-16px -16px 34px #1d4a36,inset 0 1px 0 rgba(255,255,255,.32)!important}
 html[data-theme=light] main section,html[data-theme=light] .card,html[data-theme=light] .graf>div,html[data-theme=light] .graf section,html[data-theme=light] .cal,html[data-theme=light] .tab,html[data-theme=light] .kb .col,html[data-theme=light] dialog,html[data-theme=light] form.login{box-shadow:16px 16px 34px #b9cfbe,-16px -16px 34px #ffffff,inset 0 1px 0 rgba(255,255,255,.70)!important}
 .trilho i,.gl b{box-shadow:none}
-.kb{scrollbar-width:none;-ms-overflow-style:none;padding:4px 2px 14px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 20px,#000 calc(100% - 20px),transparent);mask-image:linear-gradient(90deg,transparent,#000 20px,#000 calc(100% - 20px),transparent)}
+.kb{scrollbar-width:none;-ms-overflow-style:none;padding:4px 2px 14px}
 .kb::-webkit-scrollbar{display:none}
 .kb .col{min-height:380px;border-radius:26px}
 
@@ -450,7 +450,7 @@ html[data-theme=light] main section,html[data-theme=light] .card,html[data-theme
 .acoes-suporte .finalizar{grid-column:1/-1}
 
 /* Navegação: distintivo, salto do ícone e foco sem menu disputando */
-nav button{position:relative}
+nav button{position:relative;z-index:1;isolation:isolate}
 nav button .distintivo{position:absolute;top:6px;right:8px;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#b3261e;color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center}
 nav button.salta svg{animation:salto-icone .3s cubic-bezier(.2,.9,.25,1.4)}
 @keyframes salto-icone{0%{transform:translateY(0)}40%{transform:translateY(-4px) scale(1.12)}100%{transform:none}}
