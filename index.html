@@ -368,7 +368,8 @@ button.p,button[aria-pressed=true]{box-shadow:7px 7px 16px #030805,-6px -6px 14p
 button:active{box-shadow:inset 4px 4px 9px rgba(3,8,5,.55),inset -4px -4px 9px rgba(255,255,255,.10)}
 .trilho,.progresso .trilhoP{background:#060d09;box-shadow:inset 4px 4px 9px #020503,inset -4px -4px 9px #20382a}
 .trilho i,.gl b{box-shadow:0 0 14px rgba(25,195,125,.60)}
-label.flutua>span::before{background:#12261b}
+label.flutua>span::before{display:none}
+html:not([data-theme=light]) label.flutua>span{background:linear-gradient(180deg,#12261b 50%,#0a1a12 50%)!important}
 html[data-theme=light] body{background:radial-gradient(900px 460px at 78% -12%,rgba(25,195,125,.18),transparent 60%),#dde9df}
 html[data-theme=light] header{background:#dde9df;box-shadow:0 10px 24px rgba(120,150,130,.35)}
 html[data-theme=light] nav{background:#dde9df;box-shadow:10px 0 24px rgba(120,150,130,.30)}
@@ -381,7 +382,7 @@ html[data-theme=light] input,html[data-theme=light] select,html[data-theme=light
 html[data-theme=light] button{background:#e7f0ea;color:#0b2a1e;box-shadow:6px 6px 14px #b4c8b8,-5px -5px 12px #ffffff}
 html[data-theme=light] button.p,html[data-theme=light] button[aria-pressed=true]{background:linear-gradient(135deg,#19c37d,#0e9f66);color:#fff;box-shadow:7px 7px 16px #b4c8b8,-6px -6px 14px #ffffff,0 0 16px rgba(25,195,125,.35)}
 html[data-theme=light] .trilho,html[data-theme=light] .progresso .trilhoP{background:#d3e2d6;box-shadow:inset 4px 4px 9px #aebfae,inset -4px -4px 9px #f2f8f3}
-html[data-theme=light] label.flutua>span::before{background:#eef5f0}
+html[data-theme=light] label.flutua>span{background:linear-gradient(180deg,#eef5f0 50%,#e1ede4 50%)!important}
 .q{background:#fff;color:#000;box-shadow:none!important}
 @media print{header,nav,main section,.card{box-shadow:none!important}}
 </style>
