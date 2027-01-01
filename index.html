@@ -398,10 +398,11 @@ html[data-theme=light] label.flutua>span{background:linear-gradient(180deg,#eef5
 <div id="alertas" role="alert" hidden></div>
 <div id="app" hidden>
 <nav>
-<button data-amb="suporte" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg> <span>Suporte</span></button>
+<button class="principal" data-amb="suporte" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg> <span>Suporte</span></button>
 <button data-amb="refat"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg> <span>Refaturamento</span></button>
-<button data-amb="pend"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg> <span>Pendentes</span></button>
-<button data-amb="tarefas"><svg viewBox="0 0 24 24"><path d="M4 6l2 2 3-4M4 16l2 2 3-4M12 7h8M12 17h8"/></svg> <span>Tarefas</span></button>
+<button class="principal" data-amb="pend"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg> <span>Pendentes</span></button>
+<button class="principal" data-amb="tarefas"><svg viewBox="0 0 24 24"><path d="M4 6l2 2 3-4M4 16l2 2 3-4M12 7h8M12 17h8"/></svg> <span>Tarefas</span></button>
+<div class="nav-grupo" aria-hidden="true">Mais</div>
 <button data-amb="blitz"><svg viewBox="0 0 24 24"><path d="M4 6h16v15H4zM4 11h16M8 3v5M16 3v5"/></svg> <span>Agenda da Blitz</span></button>
 <button data-amb="dash"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg> <span>Dashboard</span></button>
 <button data-amb="base"><svg viewBox="0 0 24 24"><path d="M12 15V3M8 7l4-4 4 4M4 15v6h16v-6"/></svg> <span>Importar base</span></button>
@@ -1687,5 +1688,13 @@ document.addEventListener('click',async e=>{
   });
 })();
 </script>
+
+<style>
+/* UX 01/01/2027 (Lei de Hick): uso diário em destaque, resto agrupado */
+nav button.principal{padding:15px 0;font-size:1.02rem;font-weight:700}
+nav button.principal span{color:var(--texto)}
+nav button.principal[aria-pressed=true] span{color:inherit}
+.nav-grupo{margin:14px 4px 8px;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--suave);text-align:center}
+</style>
 </body>
 </html>
