@@ -283,20 +283,27 @@ button{white-space:nowrap}
 
 /* Cabeçalho no celular: nome em cima, Alterar senha e Sair embaixo */
 @media(max-width:640px){
-  header{flex-wrap:wrap;align-items:center;row-gap:8px}
-  header>span:last-child{display:flex;flex-wrap:wrap;align-items:center;gap:8px;width:100%}
-  #agente{width:100%}
-  #trocarSenha{order:1}
-  #sair{order:2;margin-left:0}
+  header{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  header>span:last-child{display:flex;align-items:center;gap:6px;margin-left:auto}
+  #agente{white-space:nowrap}
+  #trocarSenha{order:1;white-space:nowrap}
+  #sair{order:2;margin-left:0;white-space:nowrap}
 }
+
+/* Rótulo sobre a linha, com a linha interrompida na palavra */
+label.flutua{position:relative;display:block;margin:18px 0 14px}
+label.flutua>span{position:absolute;top:-9px;left:14px;padding:0 6px;font-size:14px;color:#0e7a52;background:var(--fundo-rotulo,#eef7f1);z-index:1}
+html[data-theme=light] label.flutua>span{background:#f4fbf6}
+label.flutua input{width:100%;border:2px solid #0e9f66;border-radius:10px;padding:16px 14px;background:transparent}
+label.flutua:focus-within>span{color:#0e9f66}
 </style>
 </head>
 <body>
 <header><span><img src="logo.png" alt="Qualidade no suporte" onerror="this.replaceWith(this.alt)"></span><span><strong id="agente"></strong> <button id="trocarSenha" type="button" hidden>Alterar senha</button> <button id="sair" type="button" hidden>Sair</button></span></header>
 <form class="login" id="login">
 <h1>Entrar</h1>
-<label>Matrícula<input name="matricula" required autocomplete="off"></label>
-<label>Senha<input name="senha" type="password" required autocomplete="off"></label>
+<label class="flutua"><span>Digite sua matrícula</span><input name="matricula" required autocomplete="off"></label>
+<label class="flutua"><span>Digite sua senha</span><input name="senha" type="password" required autocomplete="off"></label>
 <button class="p">Entrar</button>
 </form>
 <div id="alertas" role="alert" hidden></div>
