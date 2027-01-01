@@ -301,8 +301,10 @@ label.flutua:focus-within>span{color:#0e9f66}
 label.flutua .campo-senha{display:block;width:100%}
 label.flutua .mostrar-senha{display:flex;align-items:center;gap:8px;margin-top:8px;position:static;background:none}
 label.flutua .mostrar-senha input{width:18px;height:18px;padding:0;border:0}
-html[data-theme=light] label.flutua>span{background:#f8fcf9}
-html:not([data-theme=light]) label.flutua>span{background:#0a2a1e;color:#7fe3b0}
+label.flutua>span{background:transparent}
+label.flutua>span::before{content:"";position:absolute;left:0;right:0;top:50%;height:3px;transform:translateY(-50%);background:#0a2a1e;z-index:-1}
+html[data-theme=light] label.flutua>span::before{background:#e9f5ee}
+html:not([data-theme=light]) label.flutua>span{color:#7fe3b0}
 form.lg .btn,form .btn{position:relative;z-index:1}
 
 /* Mostrar senha ao lado da caixa */
