@@ -264,7 +264,7 @@ th,td{overflow-wrap:normal;word-break:normal;white-space:nowrap}
 td a{overflow-wrap:anywhere;word-break:break-word}
 table{min-width:640px}
 .rolagem,main section{overflow-x:auto}
-button{white-space:nowrap}
+button{white-space:normal;overflow-wrap:anywhere;max-width:100%;box-sizing:border-box}button{min-width:0}
 .linhaC button{flex:none}
 
 /* Dashboard: números centralizados */
@@ -489,7 +489,7 @@ html[data-theme=light] label.flutua>span{background:linear-gradient(180deg,#eef5
 <div id="historico" style="white-space:pre-line"></div>
 </form></dialog>
 <dialog id="telaT"><form id="fTarefa"><h1>Tarefa 5W2H</h1>
-<label>What (o que será feito?)<textarea name="what" required></textarea></label><label>Why (por que será feito?)<textarea name="why" required></textarea></label><label>Where (onde será feito?)<input name="where" required></label><label>When (quando?)<input name="when" type="date" required></label><label>Who (por quem será feito?)<select name="who" required></select></label><fieldset><legend>How (como será feito?) — checklist de evolução</legend><div id="checklistEditor"></div><button type="button" id="checklistAdicionar">Adicionar item</button><p>Um item por etapa do How. Marque o que já foi concluído; a barra de progresso aparece na lista 5W2H e nas exportações.</p></fieldset>
+<label>What (o que será feito?)<textarea name="what" required></textarea></label><label>Why (por que será feito?)<textarea name="why" required></textarea></label><label>Where (onde será feito?)<input name="where" required></label><label>When (quando?)<input name="when" type="date" required></label><label>Who (por quem será feito?)<select name="who" required></select></label><fieldset><legend>How (como será feito?): checklist de evolução</legend><div id="checklistEditor"></div><button type="button" id="checklistAdicionar">Adicionar item</button><p>Um item por etapa do How. Marque o que já foi concluído; a barra de progresso aparece na lista 5W2H e nas exportações.</p></fieldset>
 <label>How much (quanto vai custar?)<input name="howmuch" value="SEM CUSTO" required></label>
 <div class="barra"><button class="p">Finalizar</button><button type="button" id="fecharT">Cancelar</button></div></form></dialog>
 <div id="folha"></div>
@@ -551,7 +551,7 @@ function quadro(id,colunas,itens,campo,mover,data){
 }
 
 function tabela(id,titulos,itens,linha){
-  if(!itens.length){ $(id).replaceChildren(el('p','Nenhum registro.')); return; }
+  if(!itens.length){ $(id).replaceChildren(el('p','Nenhum registro aqui ainda. Quando houver item nesta fila, ele aparece nesta lista.')); return; }
   const t=el('table'), cab=t.insertRow();
   titulos.forEach(c=>cab.append(el('th',c)));
   itens.forEach(s=>{
@@ -647,7 +647,7 @@ function desenhar(){
 }
 
 function gantt(itens){
-  if(!itens.length){ $('#gantt').replaceChildren(el('p','Nenhum registro.')); return; }
+  if(!itens.length){ $('#gantt').replaceChildren(el('p','Nenhuma pendência para mostrar no gráfico. Pendências novas aparecem aqui com o prazo.')); return; }
   const fimDe=s=>new Date(s.concluido||Date.now()).getTime();
   const min=Math.min(...itens.map(s=>Date.parse(s.data)));
   const total=Math.max(...itens.map(fimDe))-min||1;
@@ -870,7 +870,7 @@ function tarefas(){
   }));
   if(!lista.length && dados.tarefas.length){
     const mesTxt=$('#mes').value?new Date($('#mes').value+'-01T00:00').toLocaleDateString('pt-BR',{month:'long',year:'numeric'}):'';
-    q.append(el('p',`Nenhuma tarefa com o When (quando) em ${mesTxt}. Há ${dados.tarefas.length} tarefa(s) em outros meses — troque o Mês de referência acima para vê-las nesta lista.`));
+    q.append(el('p',`Nenhuma tarefa com o When (quando) em ${mesTxt}. Há ${dados.tarefas.length} tarefa(s) em outros meses — troque o Mês de referência acima para vê-las, ou crie uma tarefa nova para este mês.`));
   }
   $('#tLista').replaceChildren(q);
 }
@@ -977,7 +977,7 @@ function agenda(){
   const ativas=dados.blitz.filter(b=>!b.cancelada).sort((a,b)=>(a.data+a.hora).localeCompare(b.data+b.hora));
   calendario(mes,ativas);
   const itens=ativas.filter(b=>diaBlitz?b.data===diaBlitz:b.data.startsWith(mes));
-  $('#agenda').replaceChildren(el('h3',diaBlitz?`Blitz de ${dataBR(diaBlitz)}`:'Blitz do mês'),...(itens.length?[]:[el('p','Nenhuma blitz agendada neste período.')]),...itens.map(b=>{
+  $('#agenda').replaceChildren(el('h3',diaBlitz?`Blitz de ${dataBR(diaBlitz)}`:'Blitz do mês'),...(itens.length?[]:[el('p','Nenhuma blitz agendada neste período. Agende a primeira no formulário acima.')]),...itens.map(b=>{
     const bl=el('div'); bl.className='card'; bl.style.cursor='auto';
     bl.append(el('strong',`${dataBR(b.data)} às ${b.hora}, ${b.loja}`),el('div',`Agendada por ${b.agente}`));
     const linhas=b.checklist.split('\n');
@@ -1439,7 +1439,7 @@ function cadastrados(){
   listaAnterior=atual;
   const area=$('#cadastrados'), abertas=new Set([...area.querySelectorAll('details[open]')].map(d=>d.dataset.loja));
   const lojas=[...new Set(dados.atendentes.map(a=>a.loja))].sort((a,b)=>a.localeCompare(b));
-  area.replaceChildren(...(lojas.length?[]:[el('p','Nenhum atendente cadastrado.')]),...lojas.map(loja=>{
+  area.replaceChildren(...(lojas.length?[]:[el('p','Nenhum atendente cadastrado. Cadastre os atendentes acima para eles aparecerem no suporte.')]),...lojas.map(loja=>{
     const grupo=el('details'), rolagem=el('div'), t=el('table'), cab=t.insertRow();
     const equipe=dados.atendentes.filter(a=>a.loja===loja).sort((a,b)=>a.nome.localeCompare(b.nome));
     grupo.dataset.loja=loja; grupo.open=abertas.has(loja); rolagem.className='tab';
@@ -1687,6 +1687,47 @@ document.addEventListener('click',async e=>{
     });
   });
 })();
+
+/* UX 01/01/2027: erro perto do campo, com o que houve e como resolver */
+(function(){
+  function rotulo(i){
+    const l=i.closest('label');
+    let t=l?l.textContent.replace(/\s+/g,' ').trim():'';
+    t=t.replace(/^(Digite (seu|sua) )/, '').replace(/\?$/,'');
+    return t||i.getAttribute('aria-label')||i.placeholder||i.name||'este campo';
+  }
+  function mensagem(i){
+    const r=rotulo(i), v=i.validity;
+    if(v.valueMissing) return 'Falta preencher: '+r+'. Preencha para continuar.';
+    if(v.tooShort) return r+': precisa de pelo menos '+i.minLength+' caracteres.';
+    if(v.patternMismatch) return r+': formato não aceito. '+(i.title||'Confira o que foi digitado.');
+    if(v.typeMismatch||v.badInput) return r+': valor não reconhecido. Confira e digite de novo.';
+    if(v.rangeUnderflow) return r+': precisa ser no mínimo '+i.min+'.';
+    if(v.rangeOverflow) return r+': precisa ser no máximo '+i.max+'.';
+    if(v.stepMismatch) return r+': ajuste o valor para um passo válido.';
+    return r+': confira este campo.';
+  }
+  function mostra(i){
+    let e=i.parentElement&&i.parentElement.querySelector('.erro-campo');
+    if(!e){e=document.createElement('span');e.className='erro-campo';e.setAttribute('role','alert');i.after(e);}
+    e.textContent=mensagem(i); i.setAttribute('aria-invalid','true');
+  }
+  document.addEventListener('invalid',e=>{
+    e.preventDefault();
+    const i=e.target; mostra(i);
+    const form=i.form||document;
+    const primeiro=form.querySelector('[aria-invalid="true"]');
+    if(primeiro===i) setTimeout(()=>i.focus({preventScroll:false}),0);
+  },true);
+  document.addEventListener('input',e=>{
+    const i=e.target;
+    if(i.getAttribute&&i.getAttribute('aria-invalid')==='true'&&i.checkValidity()){
+      i.removeAttribute('aria-invalid');
+      const er=i.parentElement&&i.parentElement.querySelector('.erro-campo');
+      if(er)er.remove();
+    }
+  },true);
+})();
 </script>
 
 <style>
@@ -1696,5 +1737,6 @@ nav button.principal span{color:var(--texto)}
 nav button.principal[aria-pressed=true] span{color:inherit}
 .nav-grupo{margin:14px 4px 8px;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--suave);text-align:center}
 </style>
+
 </body>
 </html>
