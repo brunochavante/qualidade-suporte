@@ -275,6 +275,20 @@ button{white-space:nowrap}
 .olho{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:0;cursor:pointer;font-size:18px;padding:6px}
 .campo-senha{position:relative;display:block}
 .campo-senha input{padding-right:44px!important;width:100%}
+
+/* Mostrar senha em caixa de seleção */
+.mostrar-senha{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:14px;cursor:pointer}
+.mostrar-senha input{width:18px;height:18px;accent-color:#0e9f66}
+.olho{display:none}
+
+/* Cabeçalho no celular: nome em cima, Alterar senha e Sair embaixo */
+@media(max-width:640px){
+  header{flex-wrap:wrap;align-items:center;row-gap:8px}
+  header>span:last-child{display:flex;flex-wrap:wrap;align-items:center;gap:8px;width:100%}
+  #agente{width:100%}
+  #trocarSenha{order:1}
+  #sair{order:2;margin-left:0}
+}
 </style>
 </head>
 <body>
@@ -1416,9 +1430,8 @@ if(typeof document!=='undefined')(function(){
       i.dataset.olho='1';
       const w=document.createElement('span'); w.className='campo-senha';
       i.parentNode.insertBefore(w,i); w.append(i);
-      const b=document.createElement('button'); b.type='button'; b.className='olho'; b.textContent='👁';
-      b.setAttribute('aria-label','Mostrar senha');
-      b.onclick=()=>{const v=i.type==='password'; i.type=v?'text':'password'; b.setAttribute('aria-label',v?'Ocultar senha':'Mostrar senha');};
+      const b=document.createElement('label'); b.className='mostrar-senha'; b.innerHTML='<input type="checkbox"> Mostrar senha';
+      b.querySelector('input').onchange=e=>{i.type=e.target.checked?'text':'password';};
       w.append(b);
     });
   }
