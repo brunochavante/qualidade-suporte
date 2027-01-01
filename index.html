@@ -692,7 +692,7 @@ function cartao(s,campoStatus,mover){
   }
   const alerta=!tarefa && situacao(s);
   if(alerta){ c.classList.add(alerta); c.append(el('div',alerta==='vencido'?'Prazo vencido':'Prazo próximo')); }
-  let ativo=false, moveu=false, espera, x, y, dx=0, dy=0, ultX=0, fantasma=null, colunaOrigem=null;
+  let ativo=false, moveu=false, espera, x, y, dx=0, dy=0, ultX=0, fantasma=null, colunaOrigem=null, arrastandoEste=false;
   const limparVisual=()=>{ c.classList.remove('movendo'); c.style.cssText=''; fantasma?.remove(); fantasma=null; document.querySelectorAll('.kb .col.alvo').forEach(col=>col.classList.remove('alvo')); };
   const fim=()=>{ clearTimeout(espera); ativo=false; limparVisual(); };
   const ligar=e=>{ if(ativo) return; ativo=true; const r=c.getBoundingClientRect(); colunaOrigem=c.parentElement;
@@ -700,9 +700,9 @@ function cartao(s,campoStatus,mover){
     dx=(e?.clientX??x)-r.left; dy=(e?.clientY??y)-r.top; ultX=e?.clientX??x;
     c.classList.add('movendo'); Object.assign(c.style,{position:'fixed',left:r.left+'px',top:r.top+'px',width:r.width+'px',margin:'0',pointerEvents:'none',transform:'rotate(2deg) scale(1.03)'});
     document.body.append(c); if(navigator.vibrate) navigator.vibrate(15); };
-  c.onpointerdown=e=>{ if(e.button) return; x=e.clientX; y=e.clientY; moveu=false; c.setPointerCapture(e.pointerId); if(e.pointerType==='touch') espera=setTimeout(()=>ligar(e),350); };
-  c.onpointermove=e=>{
-    if(!c.hasPointerCapture(e.pointerId)) return;
+  c.onpointerdown=e=>{ if(e.button) return; x=e.clientX; y=e.clientY; moveu=false; arrastandoEste=true; document.addEventListener('pointermove',aoMover); document.addEventListener('pointerup',aoSoltar); document.addEventListener('pointercancel',aoSoltar); if(e.pointerType==='touch') espera=setTimeout(()=>ligar(e),350); };
+  const aoMover=e=>{
+    if(!arrastandoEste) return;
     if(Math.hypot(e.clientX-x,e.clientY-y)>=8){ moveu=true; if(e.pointerType==='mouse') ligar(e); else if(!ativo) clearTimeout(espera); }
     if(!ativo) return;
     const giro=Math.max(-7,Math.min(7,(e.clientX-ultX)*.55)); ultX=e.clientX;
@@ -712,7 +712,8 @@ function cartao(s,campoStatus,mover){
     if(col && fantasma){ const antes=[...col.querySelectorAll('.card')].find(i=>{const r=i.getBoundingClientRect();return e.clientY<r.top+r.height/2});
       if(antes) col.insertBefore(fantasma,antes); else col.append(fantasma); }
   };
-  c.onpointerup=e=>{
+  const aoSoltar=e=>{
+    if(!arrastandoEste) return; arrastandoEste=false; document.removeEventListener('pointermove',aoMover); document.removeEventListener('pointerup',aoSoltar); document.removeEventListener('pointercancel',aoSoltar);
     const destino=ativo && fantasma?.parentElement?.dataset.st;
     const clique=!moveu && !ativo;
     if(ativo && fantasma){ const r=c.getBoundingClientRect(); fantasma.replaceWith(c); limparVisual();
