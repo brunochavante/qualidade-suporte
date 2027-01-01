@@ -396,6 +396,12 @@ html[data-theme=light] .progresso .trilhoP i{background:linear-gradient(90deg,#1
 .kb .col{min-height:440px;display:flex;flex-direction:column}
 .kb .col .vazio{color:var(--suave);font-size:13px;text-align:center;padding:22px 10px;border:2px dashed rgba(143,245,200,.28);border-radius:14px;margin:8px}
 html[data-theme=light] .kb .col .vazio{border-color:rgba(14,159,102,.35)}
+
+/* Kanban arrastável: segurar o card, inclinar, abrir espaço e encaixar */
+.card.movendo{opacity:1;box-shadow:0 22px 40px rgba(0,20,10,.55);cursor:grabbing;z-index:60}
+.kb .col.alvo{outline:2px solid #19c37d;outline-offset:-2px}
+.fantasma-kb{border:2px dashed rgba(25,195,125,.65);border-radius:16px;margin:8px;background:rgba(25,195,125,.08)}
+@media(prefers-reduced-motion:reduce){.card.movendo{transition:none}}
 </style>
 </head>
 <body>
@@ -686,20 +692,36 @@ function cartao(s,campoStatus,mover){
   }
   const alerta=!tarefa && situacao(s);
   if(alerta){ c.classList.add(alerta); c.append(el('div',alerta==='vencido'?'Prazo vencido':'Prazo próximo')); }
-  let ativo=false, moveu=false, espera, x, y;
-  const fim=()=>{ clearTimeout(espera); ativo=false; c.classList.remove('movendo'); };
-  const ligar=()=>{ ativo=true; c.classList.add('movendo'); };
-  c.onpointerdown=e=>{ if(e.button) return; x=e.clientX; y=e.clientY; moveu=false; c.setPointerCapture(e.pointerId); if(e.pointerType==='touch') espera=setTimeout(ligar,350); };
+  let ativo=false, moveu=false, espera, x, y, dx=0, dy=0, ultX=0, fantasma=null, colunaOrigem=null;
+  const limparVisual=()=>{ c.classList.remove('movendo'); c.style.cssText=''; fantasma?.remove(); fantasma=null; document.querySelectorAll('.kb .col.alvo').forEach(col=>col.classList.remove('alvo')); };
+  const fim=()=>{ clearTimeout(espera); ativo=false; limparVisual(); };
+  const ligar=e=>{ if(ativo) return; ativo=true; const r=c.getBoundingClientRect(); colunaOrigem=c.parentElement;
+    fantasma=el('div'); fantasma.className='fantasma-kb'; fantasma.style.height=r.height+'px'; c.after(fantasma);
+    dx=(e?.clientX??x)-r.left; dy=(e?.clientY??y)-r.top; ultX=e?.clientX??x;
+    c.classList.add('movendo'); Object.assign(c.style,{position:'fixed',left:r.left+'px',top:r.top+'px',width:r.width+'px',margin:'0',pointerEvents:'none',transform:'rotate(2deg) scale(1.03)'});
+    document.body.append(c); if(navigator.vibrate) navigator.vibrate(15); };
+  c.onpointerdown=e=>{ if(e.button) return; x=e.clientX; y=e.clientY; moveu=false; c.setPointerCapture(e.pointerId); if(e.pointerType==='touch') espera=setTimeout(()=>ligar(e),350); };
   c.onpointermove=e=>{
-    if(!c.hasPointerCapture(e.pointerId) || Math.hypot(e.clientX-x,e.clientY-y)<8) return;
-    moveu=true;
-    if(e.pointerType==='mouse') ligar(); else if(!ativo) clearTimeout(espera);
+    if(!c.hasPointerCapture(e.pointerId)) return;
+    if(Math.hypot(e.clientX-x,e.clientY-y)>=8){ moveu=true; if(e.pointerType==='mouse') ligar(e); else if(!ativo) clearTimeout(espera); }
+    if(!ativo) return;
+    const giro=Math.max(-7,Math.min(7,(e.clientX-ultX)*.55)); ultX=e.clientX;
+    c.style.left=(e.clientX-dx)+'px'; c.style.top=(e.clientY-dy)+'px'; c.style.transform=`rotate(${giro}deg) scale(1.03)`;
+    const col=document.elementFromPoint(e.clientX,e.clientY)?.closest('.kb .col');
+    document.querySelectorAll('.kb .col.alvo').forEach(o=>o.classList.toggle('alvo',o===col));
+    if(col && fantasma){ const antes=[...col.querySelectorAll('.card')].find(i=>{const r=i.getBoundingClientRect();return e.clientY<r.top+r.height/2});
+      if(antes) col.insertBefore(fantasma,antes); else col.append(fantasma); }
   };
   c.onpointerup=e=>{
-    const destino=ativo && document.elementFromPoint(e.clientX,e.clientY)?.closest('.col')?.dataset.st;
-    const clique=!moveu && !ativo; fim();
+    const destino=ativo && fantasma?.parentElement?.dataset.st;
+    const clique=!moveu && !ativo;
+    if(ativo && fantasma){ const r=c.getBoundingClientRect(); fantasma.replaceWith(c); limparVisual();
+      const r2=c.getBoundingClientRect();
+      if(!matchMedia('(prefers-reduced-motion: reduce)').matches) c.animate([{transform:`translate(${r.left-r2.left}px,${r.top-r2.top}px) rotate(2deg) scale(1.03)`},{transform:'none'}],{duration:320,easing:'cubic-bezier(.2,.9,.25,1.2)'}); }
+    ativo=false; clearTimeout(espera);
     if(destino && destino!==s[campoStatus]) salvar(mover(s,destino));
     else if(clique) ver(s);
+    else if(destino===s[campoStatus] && colunaOrigem && c.parentElement!==colunaOrigem) render();
   };
   c.onpointercancel=fim;
   c.addEventListener('touchmove',e=>{ if(ativo) e.preventDefault(); },{passive:false});
