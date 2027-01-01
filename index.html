@@ -1423,7 +1423,7 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
 $('#login').onsubmit=async e=>{
   e.preventDefault();
   const s=await api('login',Object.fromEntries(new FormData(e.target)));
-  if(!s) return;
+  if(!s){ window.__senhaCai&&__senhaCai($('#senhaLogin'),e.target.querySelector('button')); return; }
   sessao=s; e.target.reset(); e.target.hidden=true; $('#app').hidden=false;
   $('#agente').textContent=s.nome;
   $('#sair').hidden=false; $('#trocarSenha').hidden=false;
@@ -1668,6 +1668,27 @@ document.addEventListener('click',async e=>{
   catch(err){ avisar(err.message||'Não foi possível alterar a senha.'); }
 });
 
+
+/* Senha errada: pontinhos caem do campo, quicam no botão e rolam para fora */
+(function(){
+  const estilo=document.createElement('style');
+  estilo.textContent='.ponto-senha{position:fixed;width:9px;height:9px;border-radius:50%;background:#eafff3;z-index:999;pointer-events:none}html[data-theme=light] .ponto-senha{background:#0b2a1e}';
+  document.head.append(estilo);
+  window.__senhaCai=function(input,botao){
+    if(!input||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const n=Math.min((input.value||'').length||8,18), r=input.getBoundingClientRect(), br=botao?botao.getBoundingClientRect():null;
+    const chao=br?br.top-9:r.bottom+60;
+    for(let i=0;i<n;i++){ const p=document.createElement('div'); p.className='ponto-senha';
+      let x=r.left+18+i*13, y=r.top+r.height/2-4, vx=(Math.random()-.3)*2.2, vy=0, quiques=0;
+      p.style.left=x+'px'; p.style.top=y+'px'; document.body.append(p);
+      const passo=()=>{ vy+=.55; x+=vx; y+=vy;
+        if(y>=chao&&quiques<3){ y=chao; vy*=-.45; vx*=1.15; quiques++; }
+        p.style.left=x+'px'; p.style.top=y+'px';
+        if(y<innerHeight+20&&x<innerWidth+20) requestAnimationFrame(passo); else p.remove(); };
+      setTimeout(()=>requestAnimationFrame(passo),i*45); }
+    input.value=''; input.focus();
+  };
+})();
 </script>
 
 
