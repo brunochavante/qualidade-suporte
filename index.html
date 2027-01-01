@@ -11,7 +11,7 @@ body{margin:0;font:15px/1.4 "Segoe UI",system-ui,sans-serif;background:var(--fun
 [hidden]{display:none!important}
 header{display:flex;justify-content:space-between;align-items:center;padding:8px 16px;background:var(--escuro);color:#fff}
 header img{max-height:36px}
-#app{display:flex;min-height:calc(100vh - 52px)}
+#app{display:flex;min-height:calc(100vh - 52px);min-height:calc(100dvh - 52px)}
 nav{background:#fff;border-right:3px solid var(--verde);padding:8px}
 main{flex:1;min-width:0;padding:16px}
 h1{font-size:22px;margin:0 0 8px;color:var(--escuro)}
@@ -32,7 +32,7 @@ tr.feito{background:#e6e6e6}
 .gl{display:grid;grid-template-columns:minmax(110px,220px) 1fr;gap:8px;margin-bottom:6px;font-size:13px}
 .trilho{position:relative;background:#e3eae6}.trilho i{position:absolute;top:2px;bottom:2px;background:var(--verde);min-width:4px}
 .trilho i.atraso{background:#b3261e}
-.tab{overflow-x:auto}table{width:100%;border-collapse:collapse;background:#fff}
+.tab{overflow-x:auto;-webkit-mask-image:linear-gradient(90deg,transparent,#000 20px,#000 calc(100% - 20px),transparent);mask-image:linear-gradient(90deg,transparent,#000 20px,#000 calc(100% - 20px),transparent)}table{width:100%;border-collapse:collapse;background:#fff}
 th{background:var(--verde);color:#fff}th,td{text-align:left;padding:8px;border-bottom:1px solid #dde5e1}
 dialog{width:min(560px,94vw);border:0;border-top:6px solid var(--verde);padding:18px}
 form.login{max-width:340px;margin:8vh auto;background:#fff;padding:24px}
@@ -61,7 +61,7 @@ form.login{max-width:340px;margin:8vh auto;background:#fff;padding:24px}
 /* Padrão visual corporativo */
 header{min-height:56px;box-shadow:0 1px 3px rgba(4,40,26,.18)}
 #sair{border-radius:20px;padding:4px 16px;margin-left:8px}
-nav{position:sticky;top:0;align-self:flex-start;height:100vh;overflow-y:auto;width:220px;flex:none;background:var(--escuro);border:0;padding:12px 8px}
+nav{position:sticky;top:0;align-self:flex-start;height:100vh;height:100dvh;overflow-y:auto;width:220px;flex:none;background:var(--escuro);border:0;padding:12px 8px}
 nav button{background:none;border:0;color:#d5e8df;padding:10px 12px}
 nav button span{margin-left:8px}
 nav button:hover{background:#ffffff14}
@@ -109,11 +109,11 @@ dialog::backdrop{background:#002a1dbb}
 @media print{.criarTarefaDash{display:none!important}}
 /* Menus translúcidos */
 header{position:sticky;top:0;z-index:8;background:rgba(0,63,42,.82);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
-nav{top:56px;height:calc(100vh - 56px);background:rgba(0,63,42,.85);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+nav{top:56px;height:calc(100vh - 56px);height:calc(100dvh - 56px);background:rgba(0,63,42,.85);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 
 /* ===== Tema painel escuro (referência de Bruno, 31/12/2026) ===== */
 :root{--escuro:#06231a;--verde:#19c37d;--fundo:#04120c;--menta:#8ff5c8;--texto:#eafff3;--suave:#9db8aa;--vidro:rgba(255,255,255,.045);--borda:rgba(143,245,200,.16)}
-body{background:radial-gradient(900px 500px at 75% -10%,rgba(25,195,125,.28),transparent 60%),radial-gradient(700px 420px at 0% 0%,rgba(143,245,200,.12),transparent 55%),linear-gradient(160deg,#06231a,#04120c 55%,#030d09);color:var(--texto);min-height:100vh}
+body{background:radial-gradient(900px 500px at 75% -10%,rgba(25,195,125,.28),transparent 60%),radial-gradient(700px 420px at 0% 0%,rgba(143,245,200,.12),transparent 55%),linear-gradient(160deg,#06231a,#04120c 55%,#030d09);color:var(--texto);min-height:100vh;height:100dvh;min-height:100dvh}
 header{background:rgba(4,18,12,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--borda);box-shadow:none}
 nav{background:rgba(4,18,12,.55);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-right:1px solid var(--borda)}
 nav button{border-radius:12px;color:var(--suave)}
@@ -122,7 +122,7 @@ nav button[aria-pressed=true]{background:linear-gradient(90deg,rgba(25,195,125,.
 h1,h2,h3{color:var(--texto)}
 button{background:rgba(255,255,255,.05);color:var(--texto);border:1px solid var(--borda);border-radius:999px;padding:8px 16px}
 button:hover{filter:none;background:rgba(255,255,255,.1)}
-button.p,button[aria-pressed=true]{background:linear-gradient(135deg,#19c37d,#0e9f66);color:#04120c;font-weight:700;border-color:transparent}
+button.p,button[aria-pressed=true]{background:linear-gradient(135deg,#19c37d,#0e9f66);background:linear-gradient(135deg in oklch,#19c37d,#0e9f66);color:#04120c;font-weight:700;border-color:transparent}
 nav button[aria-pressed=true]{color:#fff}
 input,select,textarea{background:rgba(255,255,255,.05);color:var(--texto);border:1px solid var(--borda);border-radius:12px;color-scheme:dark}
 input::placeholder,textarea::placeholder{color:#6f8a7c}
@@ -147,7 +147,7 @@ form.login{background:var(--vidro);border:1px solid var(--borda);border-radius:2
 .cal{background:var(--vidro);border:1px solid var(--borda);border-radius:18px}
 .cal>div{border-color:rgba(143,245,200,.1)} .cal>b{color:var(--suave)} .cal .fds{background:rgba(255,255,255,.03)}
 #etapas span{background:rgba(255,255,255,.07);color:var(--suave)}
-#etapas span[aria-current]{background:linear-gradient(135deg,#19c37d,#0e9f66);color:#04120c}
+#etapas span[aria-current]{background:linear-gradient(135deg,#19c37d,#0e9f66);background:linear-gradient(135deg in oklch,#19c37d,#0e9f66);color:#04120c}
 #cadastrados summary{background:rgba(255,255,255,.06);border:1px solid var(--borda);border-radius:12px}
 .checklist .feito span{color:var(--suave)}
 .progresso .trilhoP{background:rgba(255,255,255,.1)}
@@ -169,7 +169,7 @@ html[data-theme=light] #carregando{background:rgba(255,255,255,.92);color:#0b2a1
 html[data-theme=light] body{background:radial-gradient(900px 500px at 75% -10%,rgba(25,195,125,.22),transparent 60%),radial-gradient(700px 420px at 0% 0%,rgba(143,245,200,.35),transparent 55%),linear-gradient(160deg,#f4fbf6,#e7f4ec 55%,#dff0e6);color:#0b2a1e}
 html[data-theme=light] .card,html[data-theme=light] section,html[data-theme=light] details.card{background:rgba(255,255,255,.62);border-color:rgba(14,159,102,.22);box-shadow:0 12px 28px rgba(11,92,61,.14);color:#0b2a1e}
 html[data-theme=light] button,html[data-theme=light] .btn.sec{background:rgba(255,255,255,.65);color:#0b2a1e;border-color:rgba(14,159,102,.28)}
-html[data-theme=light] button.p,html[data-theme=light] .btn,html[data-theme=light] button[aria-pressed=true]{background:linear-gradient(135deg,#19c37d,#0e9f66);color:#fff}
+html[data-theme=light] button.p,html[data-theme=light] .btn,html[data-theme=light] button[aria-pressed=true]{background:linear-gradient(135deg,#19c37d,#0e9f66);background:linear-gradient(135deg in oklch,#19c37d,#0e9f66);color:#fff}
 html[data-theme=light] input,html[data-theme=light] select,html[data-theme=light] textarea{background:rgba(255,255,255,.8);color:#0b2a1e;border-color:rgba(14,159,102,.28);color-scheme:light}
 html[data-theme=light] select option{background:#fff;color:#0b2a1e}
 html[data-theme=light] h1,html[data-theme=light] h2,html[data-theme=light] h3{color:#0b2a1e}
@@ -357,7 +357,7 @@ header{background:#070f0b;-webkit-backdrop-filter:none;backdrop-filter:none;bord
 nav{background:#070f0b;-webkit-backdrop-filter:none;backdrop-filter:none;border-right:0;box-shadow:10px 10px 24px #030805,-10px -10px 24px #17301f}
 nav button{background:#0d1c13;box-shadow:8px 8px 18px #030805,-8px -8px 18px #17301f}
 nav button:hover{background:#12261b;color:#fff}
-nav button[aria-pressed=true]{background:linear-gradient(135deg,#19c37d,#0e9f66);color:#04120c;box-shadow:0 0 16px rgba(25,195,125,.50),6px 6px 14px #030805}
+nav button[aria-pressed=true]{background:linear-gradient(135deg,#19c37d,#0e9f66);background:linear-gradient(135deg in oklch,#19c37d,#0e9f66);color:#04120c;box-shadow:0 0 16px rgba(25,195,125,.50),6px 6px 14px #030805}
 main section,.card,.num div,.graf>div,.graf section,.cal,.tab,.kb .col,dialog,form.login{background:#0d1c13;border:1px solid rgba(143,245,200,.10);box-shadow:14px 14px 30px #030805,-14px -14px 30px #17301f!important;-webkit-backdrop-filter:none;backdrop-filter:none}
 .card{border-left:3px solid var(--verde)}
 .card.vencido{background:#2a1712}.card.perto{background:#2a2110}
@@ -374,13 +374,13 @@ html[data-theme=light] body{background:#e9f2ec}
 html[data-theme=light] header{background:#e9f2ec;box-shadow:10px 10px 24px #c3d4c7,-10px -10px 24px #ffffff}
 html[data-theme=light] nav{background:#e9f2ec;box-shadow:12px 0 28px #c3d4c7,-8px 0 20px #ffffff}
 html[data-theme=light] nav button{background:#eef5f0;color:#23463a;box-shadow:8px 8px 18px #c3d4c7,-8px -8px 18px #ffffff}
-html[data-theme=light] nav button[aria-pressed=true]{background:linear-gradient(135deg,#19c37d,#0e9f66);color:#fff;box-shadow:0 0 16px rgba(25,195,125,.45),6px 6px 14px #b4c8b8}
+html[data-theme=light] nav button[aria-pressed=true]{background:linear-gradient(135deg,#19c37d,#0e9f66);background:linear-gradient(135deg in oklch,#19c37d,#0e9f66);color:#fff;box-shadow:0 0 16px rgba(25,195,125,.45),6px 6px 14px #b4c8b8}
 html[data-theme=light] main section,html[data-theme=light] .card,html[data-theme=light] .num div,html[data-theme=light] .graf>div,html[data-theme=light] .graf section,html[data-theme=light] .cal,html[data-theme=light] .tab,html[data-theme=light] .kb .col,html[data-theme=light] dialog,html[data-theme=light] form.login{background:#eef5f0;border:1px solid rgba(14,120,80,.12);box-shadow:14px 14px 30px #c3d4c7,-14px -14px 30px #ffffff!important;color:#0b2a1e}
 html[data-theme=light] .card{border-left:3px solid var(--verde)}
 html[data-theme=light] .card.vencido{background:#f7e3df}html[data-theme=light] .card.perto{background:#f7ecd9}
 html[data-theme=light] input,html[data-theme=light] select,html[data-theme=light] textarea{background:#e3eee6;border:1px solid rgba(14,120,80,.14);box-shadow:inset 5px 5px 10px #c9d9cd,inset -5px -5px 10px #ffffff;color:#0b2a1e}
 html[data-theme=light] button{background:#eef5f0;color:#0b2a1e;box-shadow:8px 8px 18px #c3d4c7,-8px -8px 18px #ffffff}
-html[data-theme=light] button.p,html[data-theme=light] button[aria-pressed=true]{background:linear-gradient(135deg,#19c37d,#0e9f66);color:#fff;box-shadow:8px 8px 18px #c3d4c7,-8px -8px 18px #ffffff,0 0 16px rgba(25,195,125,.30)}
+html[data-theme=light] button.p,html[data-theme=light] button[aria-pressed=true]{background:linear-gradient(135deg,#19c37d,#0e9f66);background:linear-gradient(135deg in oklch,#19c37d,#0e9f66);color:#fff;box-shadow:8px 8px 18px #c3d4c7,-8px -8px 18px #ffffff,0 0 16px rgba(25,195,125,.30)}
 html[data-theme=light] .trilho,html[data-theme=light] .progresso .trilhoP{background:#e3eee6;box-shadow:inset 5px 5px 10px #c9d9cd,inset -5px -5px 10px #ffffff}
 html[data-theme=light] label.flutua>span{background:linear-gradient(180deg,#eef5f0 50%,#e3eee6 50%)!important;color:#0e7a52}
 .q{background:#fff;color:#000;box-shadow:none!important}
@@ -407,7 +407,7 @@ html[data-theme=light] .kb .col .vazio{border-color:rgba(14,159,102,.35)}
 main section,.card,.num div,.graf>div,.graf section,.cal,.tab,.kb .col,dialog,form.login{box-shadow:6px 6px 14px rgba(3,8,5,.55),-6px -6px 14px rgba(30,54,40,.35)!important}
 html[data-theme=light] main section,html[data-theme=light] .card,html[data-theme=light] .num div,html[data-theme=light] .graf>div,html[data-theme=light] .graf section,html[data-theme=light] .cal,html[data-theme=light] .tab,html[data-theme=light] .kb .col,html[data-theme=light] dialog,html[data-theme=light] form.login{box-shadow:14px 14px 30px #c3d4c7,-14px -14px 30px #ffffff!important}
 .trilho i,.gl b{box-shadow:none}
-.kb{scrollbar-width:none;-ms-overflow-style:none;padding:4px 2px 14px}
+.kb{scrollbar-width:none;-ms-overflow-style:none;padding:4px 2px 14px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 20px,#000 calc(100% - 20px),transparent);mask-image:linear-gradient(90deg,transparent,#000 20px,#000 calc(100% - 20px),transparent)}
 .kb::-webkit-scrollbar{display:none}
 .kb .col{min-height:380px;border-radius:18px}
 
@@ -425,7 +425,7 @@ body:has(dialog[open]) nav{opacity:.25;pointer-events:none}
 @media(prefers-reduced-motion:reduce){nav button.salta svg{animation:none}}
 
 /* Botão principal nunca some, nem desativado, nos dois temas */
-button.p,button.p:disabled,.btn,.btn:disabled{background:linear-gradient(135deg,#19c37d,#0e9f66)!important;color:#04120c!important;opacity:1}
+button.p,button.p:disabled,.btn,.btn:disabled{background:linear-gradient(135deg,#19c37d,#0e9f66)!important;background:linear-gradient(135deg in oklch,#19c37d,#0e9f66)!important;color:#04120c!important;opacity:1}
 button.p:disabled,.btn:disabled{opacity:.78;cursor:wait}
 html[data-theme=light] button.p,html[data-theme=light] button.p:disabled,html[data-theme=light] .btn,html[data-theme=light] .btn:disabled{color:#fff!important}
 </style>
