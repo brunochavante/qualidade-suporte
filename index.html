@@ -304,6 +304,17 @@ label.flutua .mostrar-senha input{width:18px;height:18px;padding:0;border:0}
 html[data-theme=light] label.flutua>span{background:#f8fcf9}
 html:not([data-theme=light]) label.flutua>span{background:#0a2a1e;color:#7fe3b0}
 form.lg .btn,form .btn{position:relative;z-index:1}
+
+/* Mostrar senha ao lado da caixa */
+label.mostrar-senha{display:flex!important;flex-direction:row;align-items:center;gap:8px}
+label.mostrar-senha input{flex:none;margin:0}
+
+/* Menu superior igual ao da monitoria */
+header{display:block;padding:14px 16px}
+header>span:first-child{font-size:22px;font-weight:700;display:block}
+header>span:last-child{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:6px}
+#agente{width:100%;font-size:13px;letter-spacing:.04em;text-transform:uppercase;opacity:.75}
+#trocarSenha,#sair{border-radius:999px;padding:9px 18px}
 </style>
 </head>
 <body>
