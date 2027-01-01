@@ -340,13 +340,14 @@ html[data-theme=light] #temaBtn .bolinha{left:3px}
 
 #temaBtn{left:auto;bottom:auto}
 
-/* Tamanho da chave aprovado por Bruno no teste (31/12/2026): trilho acompanha a bolinha */
-#temaBtn{width:60px;height:32px;min-height:0;left:auto;bottom:auto}
-#temaBtn svg{top:7px;width:15px;height:15px}
-#temaBtn .sol{left:8px}
-#temaBtn .lua{right:8px}
-#temaBtn .bolinha{width:24px;height:24px;top:3px;left:33px}
-html[data-theme=light] #temaBtn .bolinha{left:3px}
+/* Chave animada do video de Bruno (01/01/2027), no mesmo tamanho aprovado: 60x32, botao 24x24.
+   Claro: sol a direita com brilho laranja. Escuro: lua a esquerda com brilho azul-violeta. */
+#temaBtn{width:60px;height:32px;min-height:0;left:auto;bottom:auto;border-radius:11px;background:linear-gradient(145deg,#05070d,#0b0e17);border:1px solid rgba(150,175,255,.45);box-shadow:inset 0 1px 5px rgba(0,0,0,.8),0 0 14px rgba(96,125,255,.35);transition:background .8s ease,border-color .8s ease,box-shadow .8s ease}
+#temaBtn .bolinha{position:absolute;width:24px;height:24px;top:3px;left:3px;border-radius:8px;overflow:hidden;background:linear-gradient(145deg,#30384e,#101527);border:1px solid rgba(150,175,255,.55);box-shadow:0 0 14px rgba(96,125,255,.65),inset 0 1px 2px rgba(210,222,255,.5);transition:left .8s cubic-bezier(.34,1.25,.4,1),background .8s ease,border-color .8s ease,box-shadow .8s ease}
+#temaBtn .bolinha canvas{display:block;width:100%;height:100%}
+html[data-theme=light] #temaBtn{background:linear-gradient(145deg,#ffffff,#e7e5e0);border-color:rgba(255,176,32,.5);box-shadow:inset 0 1px 4px rgba(0,0,0,.1),0 0 14px rgba(255,166,0,.4)}
+html[data-theme=light] #temaBtn .bolinha{left:33px;background:linear-gradient(145deg,#ffffff 20%,#fff6df 58%,#ffd27a);border-color:rgba(255,176,32,.55);box-shadow:0 0 14px rgba(255,166,0,.65),inset 0 1px 2px rgba(255,255,255,.95)}
+@media (prefers-reduced-motion:reduce){#temaBtn,#temaBtn .bolinha{transition-duration:.01ms}}
 </style>
 </head>
 <body>
@@ -1444,21 +1445,75 @@ document.querySelectorAll('[data-acao]').forEach(form=>form.onsubmit=async e=>{
   var b=document.createElement('button'); b.id='temaBtn'; b.type='button';
   b.setAttribute('role','switch');
   b.setAttribute('aria-label','Tema claro ou escuro');
-  b.innerHTML='<svg class="sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>'
-    + '<svg class="lua" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg>'
-    + '<span class="bolinha" aria-hidden="true"></span>';
-  function rotulo(){
+  b.innerHTML='<span class="bolinha" aria-hidden="true"><canvas width="72" height="72"></canvas></span>';
+  // Sol e lua pixelados: as particulas se desfazem e se remontam na troca de tema (video de Bruno, 01/01/2027)
+  var cv=b.querySelector('canvas'), ctx=cv.getContext('2d');
+  function pontosSol(){
+    var pts=[],visto={};
+    function poe(x,y){var k=x.toFixed(1)+','+y.toFixed(1);if(!visto[k]){visto[k]=1;pts.push([x,y]);}}
+    for(var y=0;y<24;y++)for(var x=0;x<24;x++){var dx=x-11.5,dy=y-11.5;if(dx*dx+dy*dy<=11)poe(x,y);}
+    for(var i=0;i<8;i++){var a=i*Math.PI/4;[5.4,6.8,8.2].forEach(function(r){poe(11.5+Math.cos(a)*r,11.5+Math.sin(a)*r);});}
+    return pts;
+  }
+  function pontosLua(){
+    var pts=[];
+    for(var y=0;y<24;y++)for(var x=0;x<24;x++){
+      var d1=(x-11)*(x-11)+(y-11.5)*(y-11.5), d2=(x-15.8)*(x-15.8)+(y-8.2)*(y-8.2);
+      if(d1<=52&&d2>40)pts.push([x,y]);
+    }
+    [[18,5],[20,8],[17,15],[20,17],[15,3]].forEach(function(p){pts.push(p);});
+    return pts;
+  }
+  var SOL=pontosSol(), LUA=pontosLua(), N=Math.max(SOL.length,LUA.length);
+  function completa(pts){var saida=pts.slice(),i=0;while(saida.length<N){saida.push(pts[i%pts.length]);i++;}return saida;}
+  SOL=completa(SOL); LUA=completa(LUA);
+  var particulas=[];
+  for(var pi=0;pi<N;pi++){
+    var ang=Math.random()*Math.PI*2, raio=3+Math.random()*8;
+    particulas.push({x:11.5+Math.cos(ang)*raio,y:11.5+Math.sin(ang)*raio,atraso:Math.random()*.22,tam:.75+Math.random()*.55});
+  }
+  var animacao=null;
+  function mistura(a,b2,t){return a+(b2-a)*t;}
+  function suaviza(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;}
+  function desenha(de,para,p){
+    var escala=cv.width/24;
+    ctx.clearRect(0,0,cv.width,cv.height);
+    var escuro=para===LUA?p:1-p;
+    var r=Math.round(mistura(58,238,escuro)),g=Math.round(mistura(50,242,escuro)),az=Math.round(mistura(36,255,escuro));
+    particulas.forEach(function(pt,i){
+      var q=Math.min(1,Math.max(0,(p-pt.atraso)/(1-pt.atraso))),x,y,alfa;
+      if(q<.5){var t=suaviza(q*2);x=mistura(de[i][0],pt.x,t);y=mistura(de[i][1],pt.y,t);alfa=1-.45*t;}
+      else{var t2=suaviza((q-.5)*2);x=mistura(pt.x,para[i][0],t2);y=mistura(pt.y,para[i][1],t2);alfa=.55+.45*t2;}
+      ctx.beginPath();
+      ctx.fillStyle='rgba('+r+','+g+','+az+','+alfa+')';
+      ctx.arc((x+.5)*escala,(y+.5)*escala,1.25*pt.tam,0,Math.PI*2);
+      ctx.fill();
+    });
+  }
+  function rotulo(animar){
     var claro=document.documentElement.dataset.theme==='light';
     b.setAttribute('aria-checked', claro ? 'false' : 'true');
     b.title=claro?'Mudar para o tema escuro':'Mudar para o tema claro';
+    var de=claro?LUA:SOL, para=claro?SOL:LUA;
+    if(animacao)cancelAnimationFrame(animacao);
+    var reduzido=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(!animar||reduzido){desenha(para,para,1);return;}
+    var inicio=null;
+    function quadro(agora){
+      if(!inicio)inicio=agora;
+      var p=Math.min(1,(agora-inicio)/800);
+      desenha(de,para,p);
+      if(p<1)animacao=requestAnimationFrame(quadro);
+    }
+    animacao=requestAnimationFrame(quadro);
   }
   b.onclick=function(){
     var novo=document.documentElement.dataset.theme==='light'?'dark':'light';
     document.documentElement.dataset.theme=novo;
     try{ localStorage.setItem('tema-visual',novo); }catch(e){}
-    rotulo();
+    rotulo(true);
   };
-  rotulo();
+  rotulo(false);
   // Chave seletora no cabecalho; sem cabecalho visivel (login), fixa no canto superior
   function posiciona(){
     var ac=document.querySelector('header .ac');
