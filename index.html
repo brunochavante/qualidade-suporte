@@ -402,6 +402,14 @@ html[data-theme=light] .kb .col .vazio{border-color:rgba(14,159,102,.35)}
 .kb .col.alvo{outline:2px solid #19c37d;outline-offset:-2px}
 .fantasma-kb{border:2px dashed rgba(25,195,125,.65);border-radius:16px;margin:8px;background:rgba(25,195,125,.08)}
 @media(prefers-reduced-motion:reduce){.card.movendo{transition:none}}
+
+/* Brilho suavizado e parte de baixo do kanban limpa */
+main section,.card,.num div,.graf>div,.graf section,.cal,.tab,.kb .col,dialog,form.login{box-shadow:6px 6px 14px rgba(3,8,5,.55),-6px -6px 14px rgba(30,54,40,.35)!important}
+html[data-theme=light] main section,html[data-theme=light] .card,html[data-theme=light] .num div,html[data-theme=light] .graf>div,html[data-theme=light] .graf section,html[data-theme=light] .cal,html[data-theme=light] .tab,html[data-theme=light] .kb .col,html[data-theme=light] dialog,html[data-theme=light] form.login{box-shadow:5px 5px 12px rgba(120,150,128,.35),-5px -5px 12px rgba(255,255,255,.55)!important}
+.trilho i,.gl b{box-shadow:none}
+.kb{scrollbar-width:none;-ms-overflow-style:none;padding:4px 2px 14px}
+.kb::-webkit-scrollbar{display:none}
+.kb .col{min-height:380px;border-radius:18px}
 </style>
 </head>
 <body>
@@ -419,7 +427,7 @@ html[data-theme=light] .kb .col .vazio{border-color:rgba(14,159,102,.35)}
 <button data-amb="refat"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg> <span>Refaturamento</span></button>
 <button class="principal" data-amb="pend"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg> <span>Pendentes</span></button>
 <button class="principal" data-amb="tarefas"><svg viewBox="0 0 24 24"><path d="M4 6l2 2 3-4M4 16l2 2 3-4M12 7h8M12 17h8"/></svg> <span>Tarefas</span></button>
-<div class="nav-grupo" aria-hidden="true">Mais</div>
+
 <button data-amb="blitz"><svg viewBox="0 0 24 24"><path d="M4 6h16v15H4zM4 11h16M8 3v5M16 3v5"/></svg> <span>Agenda da Blitz</span></button>
 <button data-amb="dash"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg> <span>Dashboard</span></button>
 <button data-amb="base"><svg viewBox="0 0 24 24"><path d="M12 15V3M8 7l4-4 4 4M4 15v6h16v-6"/></svg> <span>Importar base</span></button>
@@ -653,8 +661,9 @@ function desenhar(){
   });
 
   const pend=todos.filter(s=>s.setor||s.etapaPend||s.status==='Pendente');
+  const pendAtivos=pend.filter(s=>s.status!=='Concluído');
   quadro('#pKanban',colunasDe('pend'),pend.map(s=>({...s,etapaPend:s.status==='Concluído'?'Concluído':(s.etapaPend!=='Concluído'&&s.etapaPend)||'Pendente'})),'etapaPend',comPend,'concluido');
-  tabela('#pLista',['Feito','Data da solicitação','Responsável','Setor responsável','Solicitação','Prazo','Telefone da área','Atendente','Loja do atendente','Solução','Data da conclusão'],pend,(s,l)=>{
+  tabela('#pLista',['Feito','Data da solicitação','Responsável','Setor responsável','Solicitação','Prazo','Telefone da área','Atendente','Loja do atendente','Solução','Data da conclusão'],pendAtivos,(s,l)=>{
     const feito=s.status==='Concluído'; l.className=feito?'feito':'';
     return [marca(feito,'Finalizado',v=>salvar(comStatus(s,v?'Concluído':'Pendente'))),dataBR(s.data),campo(s,'responsavel'),campo(s,'setor'),campo(s,'solicitacao','textarea'),campoPrazo(s),campo(s,'telefone'),s.atendente,s.loja,campo(s,'solucao','textarea'),dataBR(s.concluido)];
   });
@@ -877,7 +886,7 @@ function celulaHow(t){
   return caixa;
 }
 
-const doMes = () => dados.tarefas.filter(t=>t.when.startsWith($('#mes').value)).sort((a,b)=>a.when.localeCompare(b.when));
+const doMes = () => dados.tarefas.filter(t=>t.status!=='Concluído' && t.when.startsWith($('#mes').value)).sort((a,b)=>a.when.localeCompare(b.when));
 const valor = (t,k) => k==='when' ? dataBR(t[k]) : t[k];
 const cabecalho = () => [`Mês de referência: ${$('#mes').value ? new Date($('#mes').value+'-01T00:00').toLocaleDateString('pt-BR',{month:'long'}).toUpperCase() : 'TODOS'}`,`Área: ${$('#area').value}`,`Data: ${new Date().toLocaleDateString('pt-BR')}`];
 
